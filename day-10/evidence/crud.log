@@ -1,0 +1,38 @@
+POST   /tasks -> 201
+{
+  "title": "Review migration",
+  "completed": false,
+  "due_date": "2026-12-03",
+  "id": 1
+}
+GET    /tasks -> 200
+[
+  {
+    "title": "Review migration",
+    "completed": false,
+    "due_date": "2026-12-03",
+    "id": 1
+  }
+]
+GET    /tasks/1 -> 200
+{
+  "title": "Review migration",
+  "completed": false,
+  "due_date": "2026-12-03",
+  "id": 1
+}
+PUT    /tasks/1 -> 200
+{
+  "title": "Review API contract",
+  "completed": false,
+  "due_date": null,
+  "id": 1
+}
+PATCH  /tasks/1 -> 200
+{
+  "title": "Review API contract",
+  "completed": true,
+  "due_date": null,
+  "id": 1
+}
+DELETE /tasks/1 -> 204

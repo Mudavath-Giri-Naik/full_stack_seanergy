@@ -1,0 +1,41 @@
+Creating directory /mnt/data/day10/fs-api/migrations ...  done
+Creating directory /mnt/data/day10/fs-api/migrations/versions ...  done
+Generating /mnt/data/day10/fs-api/migrations/README ...  done
+Generating /mnt/data/day10/fs-api/alembic.ini ...  done
+Generating /mnt/data/day10/fs-api/migrations/env.py ...  done
+Generating /mnt/data/day10/fs-api/migrations/script.py.mako ...  done
+Please edit configuration/connection/logging settings in /mnt/data/day10/fs-api/alembic.ini before proceeding.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.autogenerate.compare.tables] Detected added table 'tasks'
+INFO  [alembic.autogenerate.compare.tables] Detected added table 'users'
+INFO  [alembic.autogenerate.compare.tables] Detected added table 'tickets'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_tickets_priority' on '('priority',)'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_tickets_status' on '('status',)'
+INFO  [alembic.autogenerate.compare.tables] Detected added table 'comments'
+Generating /mnt/data/day10/fs-api/migrations/versions/b3c47ac2faba_initial_task_and_ticket_tables.py ...  done
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> b3c47ac2faba, initial task and ticket tables
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.autogenerate.compare.tables] Detected added column 'tasks.due_date'
+Generating /mnt/data/day10/fs-api/migrations/versions/2138310bb26b_add_task_due_date.py ...  done
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade b3c47ac2faba -> 2138310bb26b, add task due date
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2138310bb26b (head)

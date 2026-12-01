@@ -1,0 +1,21 @@
+INFO:     Started server process [1003]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:39218 - "POST /tasks HTTP/1.1" 201 Created
+INFO:     127.0.0.1:39218 - "GET /tasks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39218 - "GET /tasks/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39218 - "PUT /tasks/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39218 - "PATCH /tasks/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39218 - "DELETE /tasks/1 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:39224 - "GET /tasks/99999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:39224 - "POST /tasks HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:39224 - "GET /tickets?limit=0 HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:50004 - "GET /tickets?status=open&priority=high&limit=1&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50004 - "GET /tickets/1/comments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44186 - "POST /tasks HTTP/1.1" 201 Created
+INFO:     127.0.0.1:44186 - "GET /tasks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44186 - "GET /tasks/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44186 - "PUT /tasks/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44186 - "PATCH /tasks/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44186 - "DELETE /tasks/1 HTTP/1.1" 204 No Content

@@ -1,0 +1,48 @@
+﻿uv : Downloading cpython-3.13.18-windows-x86_64-none (download) (21.3MiB)
+At line:2 char:1
++ uv sync 2>&1 | Tee-Object evidence\run-2026-12-01\01-uv-sync.log
++ ~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Downloading cpy...load) (21.3MiB):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Downloaded cpython-3.13.18-windows-x86_64-none (download)
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Resolved 29 packages in 5.91s
+Downloading pydantic-core (2.2MiB)
+Downloading sqlalchemy (2.1MiB)
+ Downloaded sqlalchemy
+ Downloaded pydantic-core
+Prepared 7 packages in 19.37s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 28 packages in 3.78s
+ + alembic==1.20.1
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + certifi==2026.11.20
+ + click==8.5.1
+ + colorama==0.4.6
+ + fastapi==0.165.0
+ + greenlet==3.5.6
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + mako==1.4.3
+ + markupsafe==3.0.4
+ + opentelemetry-api==1.45.3
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + sqlalchemy==2.0.58
+ + starlette==1.10.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + uvicorn==0.55.0

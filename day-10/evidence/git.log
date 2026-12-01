@@ -1,0 +1,39 @@
+[master 32ff846] Implement Day 10 persistent task and ticket APIs with migrations and integration tests
+ 38 files changed, 3314 insertions(+), 17 deletions(-)
+ create mode 100644 alembic.ini
+ create mode 100644 day10/CLAUDE_PROMPT.md
+ create mode 100644 day10/api.py
+ create mode 100644 day10/db.py
+ create mode 100644 day10/demo.py
+ create mode 100644 day10/demo_memory.py
+ create mode 100644 day10/memory.py
+ create mode 100644 day10/seed.py
+ create mode 100644 day10/spec.md
+ create mode 100644 evidence/crud.log
+ create mode 100644 evidence/crud.png
+ create mode 100644 evidence/errors.log
+ create mode 100644 evidence/errors.png
+ create mode 100644 evidence/filter.png
+ create mode 100644 evidence/join.png
+ create mode 100644 evidence/memory-server.log
+ create mode 100644 evidence/memory.log
+ create mode 100644 evidence/memory.png
+ create mode 100644 evidence/migrations.log
+ create mode 100644 evidence/migrations.png
+ create mode 100644 evidence/pytest.png
+ create mode 100644 evidence/seed.log
+ create mode 100644 evidence/server.log
+ create mode 100644 evidence/tests.log
+ create mode 100644 evidence/tickets.log
+ create mode 100644 evidence/uv.log
+ create mode 100755 migrations/README
+ create mode 100755 migrations/env.py
+ create mode 100755 migrations/script.py.mako
+ create mode 100644 migrations/versions/2138310bb26b_add_task_due_date.py
+ create mode 100644 migrations/versions/b3c47ac2faba_initial_task_and_ticket_tables.py
+ create mode 100644 openapi.json
+ create mode 100644 tests/test_day10.py
+ delete mode 100644 uv.lock
+32ff846 Implement Day 10 persistent task and ticket APIs with migrations and integration tests
+5600260 Document setup limitations and reproduction
+557cec6 Fix annotation shadowing detected by pytest

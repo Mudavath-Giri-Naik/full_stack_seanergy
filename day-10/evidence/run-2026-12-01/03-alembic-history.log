@@ -1,0 +1,20 @@
+Rev: 2138310bb26b (head)
+Parent: b3c47ac2faba
+Path: E:\full_stack_seanergy\day-10\migrations\versions\2138310bb26b_add_task_due_date.py
+
+    add task due date
+    
+    Revision ID: 2138310bb26b
+    Revises: b3c47ac2faba
+    Create Date: 2026-12-01 11:13:07.765601
+
+Rev: b3c47ac2faba
+Parent: <base>
+Path: E:\full_stack_seanergy\day-10\migrations\versions\b3c47ac2faba_initial_task_and_ticket_tables.py
+
+    initial task and ticket tables
+    
+    Revision ID: b3c47ac2faba
+    Revises: 
+    Create Date: 2026-12-01 11:13:05.626836
+

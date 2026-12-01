@@ -1,0 +1,24 @@
+GET    /tasks/99999 -> 404
+{
+  "type": "about:blank",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "Task not found",
+  "code": "task_not_found"
+}
+POST   /tasks -> 422
+{
+  "type": "about:blank",
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "Request validation failed",
+  "code": "validation_error"
+}
+GET    /tickets?limit=0 -> 422
+{
+  "type": "about:blank",
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "Request validation failed",
+  "code": "validation_error"
+}

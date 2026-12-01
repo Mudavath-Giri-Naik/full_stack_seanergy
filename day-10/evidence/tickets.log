@@ -1,0 +1,25 @@
+GET    /tickets?status=open&priority=high&limit=1&offset=0 -> 200
+{
+  "items": [
+    {
+      "title": "VPN connection fails",
+      "description": "VPN disconnects after sign-in",
+      "priority": "high",
+      "user_id": 1,
+      "id": 1,
+      "status": "open"
+    }
+  ],
+  "total": 2,
+  "offset": 0,
+  "limit": 1
+}
+GET    /tickets/1/comments -> 200
+[
+  {
+    "user_id": 2,
+    "body": "Checking VPN gateway logs.",
+    "id": 1,
+    "ticket_id": 1
+  }
+]

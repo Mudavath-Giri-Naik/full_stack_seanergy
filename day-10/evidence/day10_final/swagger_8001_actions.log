@@ -1,0 +1,9 @@
+POST   /tasks         params={} body={"title":"Review API"} -> HTTP 201  request-url=
+GET    /tasks         params={} body=None -> HTTP 200  request-url=
+GET    /tasks/{id}    params={'id': 1} body=None -> HTTP 200  request-url=
+PUT    /tasks/{id}    params={'id': 1} body={"title":"Review API v2","completed":true} -> HTTP 200  request-url=
+DELETE /tasks/{id}    params={'id': 1} body=None -> HTTP 204  request-url=
+GET    /tasks/{id}    params={'id': 1} body=None -> HTTP 404  request-url=
+POST   /tasks         params={} body={"title":""} -> HTTP 422  request-url=
+POST   /tasks         params={} body={"title":"Review API"} -> HTTP 201  request-url=
+GET    /tasks         params={} body=None -> HTTP 200  request-url=

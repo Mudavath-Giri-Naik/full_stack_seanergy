@@ -1,0 +1,4 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> b3c47ac2faba, initial task and ticket tables
+INFO  [alembic.runtime.migration] Running upgrade b3c47ac2faba -> 2138310bb26b, add task due date

@@ -1,0 +1,8 @@
+POST   /tasks           201 {"id":1,"title":"Review backend","completed":false}
+GET    /tasks           200 [{"id":1,"title":"Review backend","completed":false}]
+GET    /tasks/1         200 {"id":1,"title":"Review backend","completed":false}
+PUT    /tasks/1         200 {"id":1,"title":"Review backend","completed":true}
+DELETE /tasks/1         204 
+GET    /tasks/1         404 {"detail":"Task not found"}
+POST   /tasks           422 {"detail":[{"type":"string_too_short","loc":["body","title"],"msg":"String should have at least 1 character","input":"","ctx":{"min_length":1}}]}
+GET /docs        200 (Swagger HTML response)

@@ -1,0 +1,54 @@
+﻿=== GET /tickets?status=open&priority=high&offset=0&limit=1
+HTTP/1.1 200 OK
+date: Tue, 01 Dec 2026 12:25:13 GMT
+server: uvicorn
+content-length: 174
+content-type: application/json
+
+{"items":[{"title":"VPN connection fails","description":"VPN disconnects after sign-in","priority":"high","user_id":1,"id":1,"status":"open"}],"total":2,"offset":0,"limit":1}
+
+=== GET /tickets/1/comments
+HTTP/1.1 200 OK
+date: Tue, 01 Dec 2026 12:25:13 GMT
+server: uvicorn
+content-length: 72
+content-type: application/json
+
+[{"user_id":2,"body":"Checking VPN gateway logs.","id":1,"ticket_id":1}]
+
+=== GET /tasks
+HTTP/1.1 200 OK
+date: Tue, 01 Dec 2026 12:25:13 GMT
+server: uvicorn
+content-length: 2
+content-type: application/json
+
+[]
+
+=== GET /tasks/999
+HTTP/1.1 404 Not Found
+date: Tue, 01 Dec 2026 12:25:13 GMT
+server: uvicorn
+content-length: 105
+content-type: application/problem+json
+
+{"type":"about:blank","title":"Not Found","status":404,"detail":"Task not found","code":"task_not_found"}
+
+=== GET /tickets?limit=0
+HTTP/1.1 422 Unprocessable Content
+date: Tue, 01 Dec 2026 12:25:13 GMT
+server: uvicorn
+content-length: 130
+content-type: application/problem+json
+
+{"type":"about:blank","title":"Unprocessable Content","status":422,"detail":"Request validation failed","code":"validation_error"}
+
+=== GET /tickets?offset=-1
+HTTP/1.1 422 Unprocessable Content
+date: Tue, 01 Dec 2026 12:25:13 GMT
+server: uvicorn
+content-length: 130
+content-type: application/problem+json
+
+{"type":"about:blank","title":"Unprocessable Content","status":422,"detail":"Request validation failed","code":"validation_error"}
+

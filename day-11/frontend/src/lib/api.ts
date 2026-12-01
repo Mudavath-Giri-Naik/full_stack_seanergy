@@ -1,0 +1,18 @@
+export type Status = 'open'|'in_progress'|'resolved'|'closed';
+export type Priority = 'low'|'medium'|'high';
+export interface Task {id:number; title:string; completed:boolean; due_date:string|null}
+export interface User {id:number; name:string; email:string}
+export interface TicketInput {title:string; description:string; priority:Priority; user_id:number}
+export interface Ticket extends TicketInput {id:number; status:Status}
+export interface Comment {id:number; ticket_id:number; user_id:number; body:string}
+export interface Page {items:Ticket[]; total:number; offset:number; limit:number}
+export const statuses:Status[]=['open','in_progress','resolved','closed'];
+export const priorities:Priority[]=['low','medium','high'];
+export const label=(s:string)=>s.replaceAll('_',' ').replace(/^./, c=>c.toUpperCase());
+const base = import.meta.env.VITE_API_BASE_URL || '';
+export async function api<T>(path:string, options:RequestInit={}):Promise<T>{
+ const response=await fetch(`${base.replace(/\/$/,'')}${path}`,{...options,headers:{'Content-Type':'application/json',...options.headers}});
+ if(!response.ok){const body=await response.json().catch(()=>null); throw new Error(body?.detail && typeof body.detail==='string'?body.detail:`Request failed (${response.status})`)}
+ return response.status===204 ? undefined as T : response.json();
+}
+export const message=(e:unknown)=>e instanceof Error?e.message:'Unexpected error';
