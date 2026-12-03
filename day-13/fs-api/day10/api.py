@@ -5,7 +5,7 @@ from fastapi import FastAPI, Depends, Query, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field, ConfigDict, StringConstraints, computed_field
+from pydantic import BaseModel, Field, ConfigDict, StringConstraints, computed_field, field_serializer
 from sqlalchemy import select, func, and_, or_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -52,6 +52,8 @@ class TicketOut(TicketIn):
     id:int
     status:Status
     created_at:datetime
+    @field_serializer('created_at')
+    def created_at_utc(self,value:datetime)->datetime: return as_utc(value)  # SQLite stores naive UTC; emit explicit offset
     @computed_field
     @property
     def due_at(self)->datetime: return deadline(self.created_at,self.priority)
