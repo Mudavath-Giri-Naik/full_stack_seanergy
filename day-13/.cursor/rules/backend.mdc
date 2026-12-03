@@ -1,0 +1,6 @@
+---
+description: FastAPI and SQLAlchemy conventions
+globs: "fs-api/**/*.py,backend/**/*.py"
+alwaysApply: false
+---
+Use typed response models, Current dependency, owner checks, bound SQLAlchemy expressions and UTC SLA functions. Test authorization and migration effects.

@@ -1,0 +1,6 @@
+---
+description: React and TypeScript conventions
+globs: "frontend/**/*.tsx"
+alwaysApply: false
+---
+Use typed props, shared API client and hooks. Keep labels, focus and text-based SLA states. Do not calculate deadlines independently in the browser.
