@@ -1,0 +1,27 @@
+$ claude -p "Where is auth handled?" --allowedTools "Read Glob Grep"   (cwd: isolated copy, phase=before)
+--- 2026-12-03T10:54:36Z
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+Auth is JWT bearer tokens. The core logic is in one backend file, the FastAPI routes use it, and the frontend keeps the token in memory.
+
+**Core: `fs-api/day12/security.py`**
+- **Passwords** are hashed and checked with Argon2 (`hash_password`, `verify`, lines 20–27).
+- **Token issuing:** `issue()` (line 29) creates an HS256 JWT. It holds the user id (`sub`), expires after 30 minutes, and has issuer `employee-support` and audience `ticket-api`.
+- **Secret:** `secret()` (line 14) reads `JWT_SECRET` from the environment and raises an error if it's shorter than 32 characters.
+- **Token checking:** `current_user()` (line 33) decodes and validates the JWT, then loads the `User` from the database. Any failure returns 401. Routes use the `Current` type alias (line 42) to get the logged-in user.
+- **Authorization checks:**
+  - `owner()` (line 43): agents can access anything; other users can only access their own resources (otherwise 403).
+  - `agent()` (line 47): allows agents only.
+
+**API: `fs-api/day10/api.py`**
+- `POST /token` (line 115) is the login endpoint. It takes a standard OAuth2 password form and returns `{access_token, token_type: 'bearer'}`.
+- Routes get the logged-in user through `Current` and call `owner()` / `agent()` where needed. For example, line 186 blocks posting a comment under another user's id.
+- CORS lets the `Authorization` header through (line 17).
+
+**Frontend**
+- `frontend/src/main.tsx:4`: `login()` posts the email and password to `/token`, saves the returned token with `setToken`, then calls `/me` to get the user. Logging out just clears the token.
+- `frontend/src/lib/api.ts:13-16`: the token is a module-level variable (in memory only, so it's lost on page reload). It's sent as `Authorization: Bearer …` on every request.
+
+**Database and tests**
+- Migration: `fs-api/migrations/versions/day12_auth.py` (adds the password and role columns).
+- Tests: `fs-api/tests/test_day12.py` and `frontend/tests/auth.spec.ts`.
+exit=0

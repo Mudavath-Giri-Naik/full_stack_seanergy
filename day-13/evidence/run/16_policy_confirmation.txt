@@ -1,0 +1,4 @@
+SLA policy confirmation (2026-12-03, recorded during the Claude Code session)
+Question asked to me: FR1 sets deadlines at created_at + 24h (high) / 48h (medium) / 72h (low) calendar hours, weekends counted, holidays ignored. Confirm before plan/tasks?
+My answer: Confirmed.
+Note: this is my own confirmation as the developer. Peer confirmation is still pending and is tracked in docs/review.md.

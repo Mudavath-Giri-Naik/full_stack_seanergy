@@ -1,0 +1,33 @@
+﻿PS> (original useResource.ts restored temporarily) python ..\scripts\local_env.py npm.cmd test -- -g "refresh keeps counts"
+
+> day-13-ticket-ui@1.0.0 test
+> playwright test -g refresh keeps counts --reporter=list
+
+
+Running 1 test using 1 worker
+
+(node:18552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests\sla.spec.ts:12:1 › SLA dashboard 30-second refresh keeps counts visible (no blank flicker) (3.2s)
+
+
+  1) tests\sla.spec.ts:12:1 › SLA dashboard 30-second refresh keeps counts visible (no blank flicker) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      19 |  await page.clock.fastForward(30000);await refreshed;
+      20 |  await expect(region).toContainText('Total:');
+    > 21 |  expect(await page.evaluate(()=>(window as any).__blank)).toBe(false);
+         |                                                           ^
+      22 | });
+      23 |
+        at E:\full_stack_seanergy\day-13\frontend\tests\sla.spec.ts:21:59
+
+    Error Context: test-results\sla-SLA-dashboard-30-secon-e0c8e-s-visible-no-blank-flicker-\error-context.md
+
+  1 failed
+    tests\sla.spec.ts:12:1 › SLA dashboard 30-second refresh keeps counts visible (no blank flicker) 
+exit=1

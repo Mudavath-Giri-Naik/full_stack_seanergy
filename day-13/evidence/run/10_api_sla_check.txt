@@ -1,0 +1,41 @@
+﻿PS> python ..\scripts\local_env.py python ..\scripts\api_check.py --detail 3
+Authorization: Bearer <redacted>  (tokens obtained via POST /token; never printed)
+GET /tickets/sla-summary (anonymous) -> HTTP 401
+{
+  "type": "about:blank",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "Not authenticated",
+  "code": "http_401"
+}
+GET /tickets/sla-summary (agent) -> HTTP 200
+{
+  "total": 5,
+  "active": 4,
+  "overdue": 1,
+  "completed": 1
+}
+GET /tickets/sla-summary (employee anita) -> HTTP 200
+{
+  "total": 4,
+  "active": 3,
+  "overdue": 1,
+  "completed": 1
+}
+GET /tickets?priority=high&limit=2 (agent) -> HTTP 200; total=3
+{"id": 1, "title": "Anita Rao: workstation access", "priority": "high", "status": "open", "created_at": "2026-12-03T10:44:21.698958Z", "due_at": "2026-12-04T10:44:21.698958Z", "overdue": false}
+{"id": 2, "title": "Ravi Kumar: workstation access", "priority": "high", "status": "open", "created_at": "2026-12-03T10:44:21.809983Z", "due_at": "2026-12-04T10:44:21.809983Z", "overdue": false}
+GET /tickets/3 (agent) -> HTTP 200
+{
+  "title": "SLA: VPN interruption",
+  "description": "Training ticket for SLA acceptance testing.",
+  "priority": "high",
+  "user_id": 1,
+  "id": 3,
+  "status": "open",
+  "created_at": "2026-12-02T04:44:21.956731Z",
+  "due_at": "2026-12-03T04:44:21.956731Z",
+  "overdue": true,
+  "tracking_started_at": "2026-12-02T04:44:21.956731Z"
+}
+exit=0

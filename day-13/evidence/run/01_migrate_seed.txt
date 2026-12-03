@@ -1,0 +1,11 @@
+﻿PS> E:\full_stack_seanergy\day-13\fs-api\.venv\Scripts\python.exe ..\scripts\local_env.py E:\full_stack_seanergy\day-13\fs-api\.venv\Scripts\python.exe -m alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> b3c47ac2faba, initial task and ticket tables
+INFO  [alembic.runtime.migration] Running upgrade b3c47ac2faba -> 2138310bb26b, add task due date
+INFO  [alembic.runtime.migration] Running upgrade 2138310bb26b -> day12_auth, Add password hash, role and task ownership.
+INFO  [alembic.runtime.migration] Running upgrade day12_auth -> day13_sla, Track SLA start in UTC; legacy rows begin at migration time.
+exit=0
+PS> E:\full_stack_seanergy\day-13\fs-api\.venv\Scripts\python.exe ..\scripts\local_env.py E:\full_stack_seanergy\day-13\fs-api\.venv\Scripts\python.exe ..\scripts\seed_sla.py
+SLA acceptance-test tickets seeded.
+exit=0

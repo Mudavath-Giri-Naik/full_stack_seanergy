@@ -1,0 +1,23 @@
+$ claude -p "/speckit-constitution Review the existing .specify/memory/constitution.md for this FastAPI + React employee-support app. Keep its five principles (spec first; preserve FastAPI/React/SQLite migrations and Day 12 authorization; UTC timestamps with deterministic clocks and server-owned SLA calculation; no secrets and role isolation; unit/API/browser tests before review). Ratify it in the Spec Kit format without adding new principles." --permission-mode acceptEdits --allowedTools "Read Glob Grep Write Edit Bash(powershell:*) Bash(pwsh:*) Bash(git:*) Bash(ls:*) Bash(cat:*) Bash(python:*) Bash(.venv/Scripts/python.exe:*)"
+--- session start 2026-12-03T10:54:22Z
+I stopped before changing anything. `.specify/memory/constitution.md` hasn't been touched.
+
+**Why I stopped:** this command has to get the constitution template from Spec Kit's template resolver (`.specify/scripts/powershell/resolve-template.ps1 constitution-template -Json`) first. If that step fails, the command must stop. Here the script wasn't allowed to run: it was blocked twice, once run directly in PowerShell and once through `powershell.exe`, both times with "This command requires approval."
+
+**What I checked so far:**
+- `.specify/extensions.yml` doesn't exist, so there are no pre-hooks to run.
+- The only constitution template in the project is the base Spec Kit one, `.specify/templates/constitution-template.md`. I found no project override, preset or extension version, so the script will most likely just return that file. But the command requires the script's result, not a guess.
+- The current constitution is a plain five-item list with no version, no dates and no governance section. Your five principles are all there and match your description.
+
+**Planned result once the script can run:**
+- **Principles:** the same five, written in Spec Kit format (a name, firm MUST rules, and a short reason for each), with nothing new added.
+- **Version:** 1.0.0. This is the first formal ratification, since the current file has no version.
+- **Dates:** ratification and last-amended both 2026-12-03. The first commit, d7d85d4 ("Day 12 baseline + Day 13 constitution and spec"), may point to an earlier adoption date. If you'd rather use that commit's date for ratification, tell me.
+- **Governance section:** how amendments are made, how version numbers change, and compliance checks during review.
+- **Review notes:** a short summary of what changed, put in a comment at the top of the file, to be removed before you commit.
+
+To go ahead, either:
+1. Approve running the template script when I ask again (or add it to your allowed commands), then re-run `/speckit-constitution`; or
+2. Tell me to skip the script and use `.specify/templates/constitution-template.md` directly. Since it's the only template in the project, the result should be the same.
+exit=0
+--- session end 2026-12-03T10:54:49Z

@@ -1,0 +1,9 @@
+﻿PS> powershell -File scripts\reset_day13_db.ps1
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> b3c47ac2faba, initial task and ticket tables
+INFO  [alembic.runtime.migration] Running upgrade b3c47ac2faba -> 2138310bb26b, add task due date
+INFO  [alembic.runtime.migration] Running upgrade 2138310bb26b -> day12_auth, Add password hash, role and task ownership.
+INFO  [alembic.runtime.migration] Running upgrade day12_auth -> day13_sla, Track SLA start in UTC; legacy rows begin at migration time.
+SLA acceptance-test tickets seeded.
+Day 13 disposable DB reset; API restarted on 127.0.0.1:8013.

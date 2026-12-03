@@ -1,0 +1,26 @@
+﻿PS> claude -p "Where do deadlines and overdue come from? Cite file paths." --allowedTools "Read Glob Grep"   (cwd: isolated copy WITH trimmed AGENTS.md/CLAUDE.md, 2026-12-03T10:58:59Z)
+The server calculates deadlines and overdue status in one place, `fs-api/day13/sla.py`. The API returns them and the frontend only displays them.
+
+### 1. Core rules: `fs-api/day13/sla.py`
+- `HOURS = {'high':24, 'medium':48, 'low':72}` (`sla.py:2`) sets how many hours each priority gets.
+- `ACTIVE = ('open','in_progress')` (`sla.py:3`) lists the statuses that can become overdue. `resolved` and `closed` tickets never are.
+- `deadline(created, priority)` (`sla.py:8-9`) returns `created_at` (as UTC) plus that priority's hours. These are plain calendar hours, so weekends count. `fs-api/tests/test_day13_sla.py:9` (`test_deadline_weekend`) checks this.
+- `is_overdue(...)` (`sla.py:10-11`) is true only if the ticket is active and `now > deadline`. The comparison is strict, so a ticket at exactly its due time is not overdue (`fs-api/tests/test_day13_sla_edges.py:40-50`).
+- `utcnow()` and `as_utc()` (`sla.py:4-7`): the database stores naive UTC times, and `as_utc` adds an explicit UTC offset before comparing or returning them.
+
+### 2. API: `fs-api/day10/api.py`
+- **Per ticket:** `TicketOut` (`api.py:50-65`) works out two fields on every response:
+  - `due_at` = `deadline(created_at, priority)` (`api.py:59`)
+  - `overdue` = `is_overdue(created_at, priority, status, utcnow())` (`api.py:62`)
+
+  Neither value is stored in the database. They are recalculated on every read, so changing priority or status changes them immediately.
+- **Summary:** `GET /tickets/sla-summary` (`api.py:166-173`) does the same check as a SQL query. A ticket counts as overdue if it is active and `created_at < now - HOURS[priority]` (`api.py:171`). That matches `is_overdue`, and `test_day13_sla_edges.py:73-75` checks that the per-ticket flags add up to the summary count.
+- Clients can't set `created_at` or `due_at`. `TicketIn` and `TicketPatch` (`api.py:45-70`) have no such fields.
+
+### 3. Frontend: display only
+- `frontend/src/lib/api.ts:6`: the `Ticket` type receives `due_at` and `overdue` from the API.
+- `frontend/src/components/Sla.tsx:6`: `SlaBadge` shows `due_at` as UTC and labels the ticket "Overdue", "Completed" or "Within SLA" based on `ticket.overdue` and `status`. It never calculates a deadline itself, which `CLAUDE.md:37` requires.
+
+### Not related: task `due_date`
+`Task.due_date` (`fs-api/day10/db.py:12`, migration `fs-api/migrations/versions/2138310bb26b_add_task_due_date.py`) is an optional date that users set on tasks. It has nothing to do with ticket SLA deadlines.
+exit=0

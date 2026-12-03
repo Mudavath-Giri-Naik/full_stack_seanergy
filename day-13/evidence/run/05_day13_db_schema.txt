@@ -1,0 +1,10 @@
+alembic_version: [('day13_sla',)]
+tickets columns: [('id', 'INTEGER', 'NOT NULL'), ('title', 'VARCHAR(120)', 'NOT NULL'), ('description', 'VARCHAR(2000)', 'NOT NULL'), ('status', 'VARCHAR(20)', 'NOT NULL'), ('priority', 'VARCHAR(10)', 'NOT NULL'), ('user_id', 'INTEGER', 'NOT NULL'), ('created_at', 'DATETIME', 'NOT NULL')]
+ticket count: 5 | comment count: 0
+  ticket (1, 'high', 'open', '2026-12-03 10:44:21.698958')
+  ticket (2, 'high', 'open', '2026-12-03 10:44:21.809983')
+  ticket (3, 'high', 'open', '2026-12-02 04:44:21.956731')
+  ticket (4, 'medium', 'in_progress', '2026-12-03 05:44:21.959210')
+  ticket (5, 'low', 'resolved', '2026-11-29 06:44:21.959210')
+comments per ticket: []
+foreign_key_check: []

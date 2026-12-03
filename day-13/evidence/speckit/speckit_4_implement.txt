@@ -1,0 +1,23 @@
+﻿PS> claude -p "/speckit-implement Implement ONLY the first implementation task that creates the SLA clock and calculation module fs-api/day13/sla.py (deadline and overdue functions, UTC) with its unit tests. Do not implement any other task. Mark only that task complete in tasks.md. Run the new unit tests with python -m pytest if a Python environment is available and report the result." --permission-mode acceptEdits --allowedTools "Read Glob Grep Write Edit PowerShell Bash(git:*) Bash(ls:*) Bash(cat:*) Bash(powershell:*) Bash(pwsh:*) Bash(python:*)"
+--- session start 2026-12-03T11:01:54Z
+I've done T006, the first task that creates `fs-api/day13/sla.py`, and marked it `[X]` in `tasks.md`. The 5 new unit tests pass.
+
+**The module doesn't have the deadline and overdue functions yet.** In `tasks.md`, T006 covers only the SLA settings and the UTC clock. The deadline function is a separate task (T013, `deadline_for`) and so is the overdue function (T018, `is_overdue`). Since you asked for only one task, I left them out. Tell me if you want them added now.
+
+**What's in `fs-api/day13/sla.py`:**
+- `SLA_HOURS = {'high': 24, 'medium': 48, 'low': 72}`
+- `ACTIVE_STATUSES = {'open', 'in_progress'}` (stored as a `frozenset`)
+- `utc_now()`, which returns the current time in UTC with the time zone attached
+- `get_now()`, the FastAPI dependency that returns `utc_now()`. Tests replace it with a fixed time.
+- It imports nothing from `day10`, which avoids the circular import T007 would otherwise cause.
+
+**Tests (`fs-api/tests/test_day13_sla.py`):** they check the two settings, that `utc_now()` returns a UTC time, and that `get_now()` returns a fixed time when `utc_now` is swapped out. A fifth test checks that the module has no top-level `day10` imports. None of the tests depend on the actual current time, as the constitution requires.
+
+**Test result:** I ran `python -m pytest tests/test_day13_sla.py -v` from `fs-api/` with Python 3.13.18 and pytest 9.2.0, and all 5 passed. The Python that ran was from a virtual environment at `E:\full_stack_seanergy\day-10\.venv`, outside this repo. I didn't run the full existing test suite.
+
+**Other notes:**
+- I didn't create `fs-api/day13/__init__.py`, because that's T001. The module imports fine without it, but T001 is still open.
+- There's no checklists folder and no `.specify/extensions.yml`, so there were no checklists to check and no hooks to run. `.gitignore` already covers the Python patterns.
+- Nothing is committed.
+exit=0
+--- session end 2026-12-03T11:03:11Z

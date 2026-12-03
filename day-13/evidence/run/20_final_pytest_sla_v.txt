@@ -1,0 +1,20 @@
+﻿PS> python -m pytest tests/test_day13_sla.py -v
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\full_stack_seanergy\day-13\fs-api\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\full_stack_seanergy\day-13\fs-api
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_day13_sla.py::test_deadline_weekend[high-24] PASSED           [ 12%]
+tests/test_day13_sla.py::test_deadline_weekend[medium-48] PASSED         [ 25%]
+tests/test_day13_sla.py::test_deadline_weekend[low-72] PASSED            [ 37%]
+tests/test_day13_sla.py::test_overdue[open-True] PASSED                  [ 50%]
+tests/test_day13_sla.py::test_overdue[in_progress-True] PASSED           [ 62%]
+tests/test_day13_sla.py::test_overdue[resolved-False] PASSED             [ 75%]
+tests/test_day13_sla.py::test_overdue[closed-False] PASSED               [ 87%]
+tests/test_day13_sla.py::test_sla_api PASSED                             [100%]
+
+============================= 8 passed in 12.46s ==============================
+exit=0
