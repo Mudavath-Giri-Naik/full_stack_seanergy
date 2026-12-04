@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\full_stack_seanergy\day-12\fs-api\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\full_stack_seanergy\day-12\fs-api
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 35 items
+
+test_diagnostic.py::test_items PASSED                                    [  2%]
+test_tickets.py::test_create PASSED                                      [  5%]
+test_tickets.py::test_list PASSED                                        [  8%]
+test_tickets.py::test_filter_priority PASSED                             [ 11%]
+test_tickets.py::test_filter_status PASSED                               [ 14%]
+test_tickets.py::test_valid_transitions PASSED                           [ 17%]
+test_tickets.py::test_invalid_skip PASSED                                [ 20%]
+test_tickets.py::test_invalid_reverse PASSED                             [ 22%]
+test_tickets.py::test_missing_ticket PASSED                              [ 25%]
+test_tickets.py::test_blank_title PASSED                                 [ 28%]
+test_tickets.py::test_invalid_priority PASSED                            [ 31%]
+tests/test_day12.py::test_endpoint_matrix[GET-/me-None-200-200] PASSED   [ 34%]
+tests/test_day12.py::test_endpoint_matrix[GET-/tasks-None-200-200] PASSED [ 37%]
+tests/test_day12.py::test_endpoint_matrix[GET-/tasks/2-None-403-200] PASSED [ 40%]
+tests/test_day12.py::test_endpoint_matrix[POST-/tasks-body3-201-201] PASSED [ 42%]
+tests/test_day12.py::test_endpoint_matrix[PUT-/tasks/2-body4-403-200] PASSED [ 45%]
+tests/test_day12.py::test_endpoint_matrix[PATCH-/tasks/2-body5-403-200] PASSED [ 48%]
+tests/test_day12.py::test_endpoint_matrix[GET-/users-None-200-200] PASSED [ 51%]
+tests/test_day12.py::test_endpoint_matrix[POST-/users-body7-403-201] PASSED [ 54%]
+tests/test_day12.py::test_endpoint_matrix[GET-/tickets-None-200-200] PASSED [ 57%]
+tests/test_day12.py::test_endpoint_matrix[GET-/tickets/2-None-403-200] PASSED [ 60%]
+tests/test_day12.py::test_endpoint_matrix[POST-/tickets-body10-403-201] PASSED [ 62%]
+tests/test_day12.py::test_endpoint_matrix[PATCH-/tickets/2-body11-403-200] PASSED [ 65%]
+tests/test_day12.py::test_endpoint_matrix[GET-/tickets/2/comments-None-403-200] PASSED [ 68%]
+tests/test_day12.py::test_endpoint_matrix[POST-/tickets/2/comments-body13-403-201] PASSED [ 71%]
+tests/test_day12.py::test_endpoint_matrix[DELETE-/tasks/2-None-403-204] PASSED [ 74%]
+tests/test_day12.py::test_endpoint_matrix[DELETE-/tickets/2-None-403-204] PASSED [ 77%]
+tests/test_day12.py::test_owner_workflow PASSED                          [ 80%]
+tests/test_day12.py::test_credentials_and_registration PASSED            [ 82%]
+tests/test_day12_extra.py::test_forged_and_malformed_tokens_rejected PASSED [ 85%]
+tests/test_day12_extra.py::test_privilege_escalation_attempts_blocked PASSED [ 88%]
+tests/test_day12_extra.py::test_list_scoping_and_filters PASSED          [ 91%]
+tests/test_day12_extra.py::test_legacy_rows_not_usable PASSED            [ 94%]
+tests/test_day12_extra.py::test_no_secret_fields_in_any_response PASSED  [ 97%]
+tests/test_day12_extra.py::test_missing_resources_return_404_for_agent_403_or_404_for_employee PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\full_stack_seanergy\day-12\fs-api\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 35 passed, 1 warning in 16.32s ========================

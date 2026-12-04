@@ -1,0 +1,5 @@
+bandit 1.9.4
+  python version = 3.12.16 (main, Nov 11 2026, 00:20:04) [MSC v.1944 64 bit (AMD64)]
+2026-12-01
+pip-audit 2.10.1
+11.12.1

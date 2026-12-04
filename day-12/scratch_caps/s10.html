@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font:14px Consolas,'Courier New',monospace;color:#111;width:var(--w,1000px)}
+h1{font:600 20px Segoe UI,Arial;margin:0;padding:14px 20px;background:#1a2b44;color:#fff}
+.meta{font:12px Segoe UI,Arial;color:#333;background:#eef2f7;padding:6px 20px;border-bottom:1px solid #c5ccd6}
+.grid{display:grid}.cell{padding:10px 20px;border-bottom:1px solid #ddd;border-right:1px solid #ddd;min-width:0}
+.cell h2{font:600 15px Segoe UI,Arial;margin:0 0 6px;color:#0b3d6b;white-space:pre-wrap}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;line-height:1.35}:root{--w:1250px}.grid{grid-template-columns:repeat(3,1fr)}</style><h1>Screenshot 10 - npm audit: BEFORE (baseline) and AFTER (initial vs remediated)</h1><div class=meta>npm 11.12.1, Node v24.15.0, 2026-12-01. Baseline = reference/before/frontend manifest freshly resolved with `npm install --package-lock-only` (not a historic installed tree). All 10 high findings came via dev-only lighthouse@12.8.2; fixed with lighthouse@^13.6.0 (no audit fix --force). Sources: evidence/npm-audit-*.json/.txt.</div><div class=grid><div class='cell'><h2>BEFORE (baseline manifest)
+npm audit  (exit 1)</h2><pre>CLI: 30 vulnerabilities (20 moderate, 10 high)
+critical=0 high=10 moderate=20 low=0 total=30
+Direct dependency involved: lighthouse
+High/critical packages (10):
+  @puppeteer/browsers
+  basic-ftp
+  chromium-bidi
+  extract-zip
+  get-uri
+  lighthouse
+  pac-proxy-agent
+  proxy-agent
+  puppeteer-core
+  zod</pre></div><div class='cell'><h2>CURRENT, before fix (lighthouse 12.8.2)
+npm audit  (exit 1)</h2><pre>CLI: 30 vulnerabilities (20 moderate, 10 high)
+critical=0 high=10 moderate=20 low=0 total=30
+Direct dependency involved: lighthouse
+High/critical packages (10):
+  @puppeteer/browsers
+  basic-ftp
+  chromium-bidi
+  extract-zip
+  get-uri
+  lighthouse
+  pac-proxy-agent
+  proxy-agent
+  puppeteer-core
+  zod</pre></div><div class='cell'><h2>CURRENT, after fix (lighthouse 13.6.0)
+npm audit  (exit 0)</h2><pre>CLI: found 0 vulnerabilities
+critical=0 high=0 moderate=0 low=0 total=0
+Direct dependency involved: none
+High/critical packages (0):
+  none</pre></div></div>

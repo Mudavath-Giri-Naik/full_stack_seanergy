@@ -1,0 +1,2 @@
+PATCH /tickets/5 -> 200 body={"status":"resolved"}
+POST /tickets/5/comments -> 201 body={"body":"Printer reinstalled and confirmed working.","user_id":1}

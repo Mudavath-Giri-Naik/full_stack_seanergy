@@ -1,0 +1,10 @@
+﻿import {chromium} from '@playwright/test';
+const b=await chromium.launch();const p=await (await b.newContext()).newPage();
+await p.goto('http://localhost:5173/');await p.getByRole('button',{name:'React practice'}).click();await p.getByText('Rotate API keys').waitFor();
+const cards=await p.locator('.task-card').count();
+await p.evaluate(()=>{window.__r=0});
+await p.getByLabel('Task title').pressSequentially('abcdefghij',{delay:20});
+console.log(JSON.stringify({cards,renders_during_10_keystrokes:await p.evaluate(()=>window.__r)}));
+await p.evaluate(()=>{window.__r=0});await p.getByRole('button',{name:'Increment'}).click();await p.getByRole('button',{name:'Increment'}).click();
+console.log('renders_during_2_counter_clicks',await p.evaluate(()=>window.__r));
+await b.close();

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "expected_category": "access",
+    "title": "Password reset",
+    "description": "Cannot sign in after password expired"
+  },
+  {
+    "id": 2,
+    "expected_category": "access",
+    "title": "Permission denied",
+    "description": "Cannot access shared folder"
+  },
+  {
+    "id": 3,
+    "expected_category": "access",
+    "title": "MFA setup",
+    "description": "Request setup instructions"
+  },
+  {
+    "id": 4,
+    "expected_category": "access",
+    "title": "Account locked",
+    "description": "All work blocked by locked account"
+  },
+  {
+    "id": 5,
+    "expected_category": "network",
+    "title": "VPN outage",
+    "description": "VPN drops for whole team"
+  },
+  {
+    "id": 6,
+    "expected_category": "network",
+    "title": "Wi-Fi unstable",
+    "description": "Wireless connection drops intermittently"
+  },
+  {
+    "id": 7,
+    "expected_category": "network",
+    "title": "DNS issue",
+    "description": "Internal hostname fails to resolve"
+  },
+  {
+    "id": 8,
+    "expected_category": "network",
+    "title": "Ethernet setup",
+    "description": "Request wired network setup"
+  },
+  {
+    "id": 9,
+    "expected_category": "hardware",
+    "title": "Laptop battery",
+    "description": "Battery cannot hold charge"
+  },
+  {
+    "id": 10,
+    "expected_category": "hardware",
+    "title": "Monitor blank",
+    "description": "External screen not displaying"
+  },
+  {
+    "id": 11,
+    "expected_category": "hardware",
+    "title": "Keyboard fault",
+    "description": "Keys stop working"
+  },
+  {
+    "id": 12,
+    "expected_category": "hardware",
+    "title": "Printer jam",
+    "description": "Paper jam in office printer"
+  },
+  {
+    "id": 13,
+    "expected_category": "software",
+    "title": "Spreadsheet crash",
+    "description": "Spreadsheet application exits on launch"
+  },
+  {
+    "id": 14,
+    "expected_category": "software",
+    "title": "IDE update",
+    "description": "Request IDE version update"
+  },
+  {
+    "id": 15,
+    "expected_category": "software",
+    "title": "App install",
+    "description": "Need approved PDF reader installed"
+  },
+  {
+    "id": 16,
+    "expected_category": "software",
+    "title": "Build error",
+    "description": "Compiler fails after package upgrade"
+  },
+  {
+    "id": 17,
+    "expected_category": "other",
+    "title": "Office hours",
+    "description": "Ask IT support operating hours"
+  },
+  {
+    "id": 18,
+    "expected_category": "other",
+    "title": "Training",
+    "description": "Request IT onboarding guide"
+  },
+  {
+    "id": 19,
+    "expected_category": "other",
+    "title": "Asset return",
+    "description": "Ask equipment return procedure"
+  },
+  {
+    "id": 20,
+    "expected_category": "other",
+    "title": "Service feedback",
+    "description": "Provide feedback about support process"
+  }
+]

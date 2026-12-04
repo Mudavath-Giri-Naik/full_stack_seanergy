@@ -1,0 +1,3 @@
+Disposable DEMO token (unrelated to the app; key is a throwaway string, not the project secret).
+alg=HS256 typ=JWT
+claims: {"sub": "demo-user-42", "iat": 1796142828, "exp": 1796144628, "iss": "employee-support", "aud": "ticket-api"}

@@ -1,0 +1,4 @@
+Render count, dev mode (StrictMode doubles render calls), 4 TaskCards, measured with temporary window.__r counter in TaskCard body (reverted):
+memo (original):  10 keystrokes in Task title -> 0 TaskCard renders; 2 Increment clicks -> 0
+no memo:          10 keystrokes in Task title -> 80 TaskCard renders (4 cards x 10 x 2 StrictMode); 2 Increment clicks -> 16
+Script: frontend/capture/render-count.mjs

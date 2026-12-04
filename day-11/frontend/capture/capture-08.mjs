@@ -1,0 +1,15 @@
+﻿import {chromium} from '@playwright/test';
+import fs from 'node:fs';
+const log=[];const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1000,height:1300}})).newPage();
+p.on('response',r=>{const q=r.request();if(r.url().includes(':8010')&&q.method()!=='GET')log.push(`${q.method()} ${r.url().replace('http://localhost:8010','')} -> ${r.status()} body=${q.postData()}`)});
+await p.goto('http://localhost:5173/');await p.getByRole('button',{name:/#5 Printer access/}).click();
+await p.getByRole('heading',{name:'Printer access after workstation update'}).waitFor();
+await p.getByLabel('Change status').selectOption('resolved');await p.getByRole('button',{name:'Save status'}).click();
+await p.getByText('Current status: Resolved').waitFor();
+await p.getByLabel('Comment author').selectOption({label:'Anita Rao'});
+await p.getByLabel('Comment',{exact:true}).fill('Printer reinstalled and confirmed working.');
+await p.getByRole('button',{name:'Add comment'}).click();
+await p.getByText('Printer reinstalled and confirmed working.',{exact:true}).waitFor();
+await p.getByText('Comment added.').waitFor();
+await p.screenshot({path:'../screenshots/screenshot-08.png',fullPage:true});
+await b.close();fs.writeFileSync('../evidence/request-log-08-detail.txt',log.join('\n'));console.log(log.join('\n'));

@@ -1,0 +1,28 @@
+13:53:16 emails attempt 1 exit 1
+13:53:32 emails attempt 2 exit 1
+13:53:49 emails attempt 3 exit 1
+13:54:27 sync attempt 1 exit 1
+13:55:04 sync attempt 2 exit 1
+13:55:41 sync attempt 3 exit 1
+13:56:00 async attempt 1 exit 1
+13:56:37 async attempt 2 exit 1
+13:57:15 async attempt 3 exit 1
+14:02:42 emails model=gemini-3.5-flash failover-keys exit 1
+14:03:15 sync model=gemini-3.5-flash failover-keys exit 1
+14:03:23 async model=gemini-3.5-flash failover-keys exit 1
+14:03:47 gemini model=gemini-3-flash-preview exit 0
+14:04:20 emails model=gemini-3-flash-preview exit 1
+14:04:43 sync model=gemini-3-flash-preview exit 1
+14:05:16 async model=gemini-3-flash-preview exit 1
+14:05:26 emails model=gemini-3-flash-preview (with visible retries) exit 1
+14:05:26 sync model=gemini-3-flash-preview (with visible retries) exit 1
+14:05:27 async model=gemini-3-flash-preview (with visible retries) exit 1
+# note: the three 14:05:2x entries above failed on a script syntax error before any API call
+14:07:48 emails model=gemini-3-flash-preview (with visible retries) exit 1
+14:09:02 sync model=gemini-3-flash-preview (with visible retries) exit 1
+14:09:18 async model=gemini-3-flash-preview (with visible retries) exit 0
+14:10:06 sync model=gemini-3-flash-preview (with visible retries) exit 1
+14:11:09 emails model=gemini-3-flash-preview (with visible retries) exit 1
+14:57:46 emails model=gemini-3-flash-preview (with visible retries) exit 0
+14:58:24 sync model=gemini-3-flash-preview (with visible retries) exit 0
+15:09:00 post-evaluation probe gemini-3-flash-preview: key1 429 quota, key2 429 quota, key3 401 invalid

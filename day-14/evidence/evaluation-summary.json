@@ -1,0 +1,10 @@
+{
+  "cases": 20,
+  "category_accuracy_pct": 65.0,
+  "valid_pct": 65.0,
+  "mean_latency_ms": 15718.8,
+  "known_input_tokens": 1234,
+  "known_output_tokens": 668,
+  "manual_fallbacks": 7,
+  "meets_accuracy_and_validity_targets": false
+}

@@ -1,0 +1,5 @@
+﻿Code checks (Grep over frontend/src):
+- Direct DOM access: only main.tsx: document.getElementById('root') (the React mount point). No innerHTML/querySelector/classList/style.* for UI state.
+- Hardcoded API URL / localhost / http(s):// strings in src: none. src/lib/api.ts line 12 reads import.meta.env.VITE_API_BASE_URL.
+- List keys: every .map() renders with a stable key - TaskPractice key={t.id}; TicketList (TicketCard) key={t.id} and option key={s}/{p}; TicketForm option key={p}/{u.id}; TicketDetail option key={s}, comments key={c.id}, users key={u.id}.
+- Shared error handling: api() in src/lib/api.ts throws Error(detail|status); message() converts it; useResource exposes error; Feedback renders alert + Retry in all screens.

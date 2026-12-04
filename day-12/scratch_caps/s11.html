@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font:14px Consolas,'Courier New',monospace;color:#111;width:var(--w,1000px)}
+h1{font:600 20px Segoe UI,Arial;margin:0;padding:14px 20px;background:#1a2b44;color:#fff}
+.meta{font:12px Segoe UI,Arial;color:#333;background:#eef2f7;padding:6px 20px;border-bottom:1px solid #c5ccd6}
+.grid{display:grid}.cell{padding:10px 20px;border-bottom:1px solid #ddd;border-right:1px solid #ddd;min-width:0}
+.cell h2{font:600 15px Segoe UI,Arial;margin:0 0 6px;color:#0b3d6b;white-space:pre-wrap}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;line-height:1.35}:root{--w:1000px}.grid{grid-template-columns:repeat(1,1fr)}</style><h1>Screenshot 11 - Production build, Playwright browser tests and backend regression</h1><div class=meta>Rendered report of real captured output (not a terminal window). Captured 2026-12-01/02, Windows 11, Python 3.12.16. Sources: evidence/frontend-build.txt, evidence/playwright-results.txt, evidence/backend-tests.txt. Frontend served at localhost:5174 (5173 is held by Day 11).</div><div class=grid><div class='cell'><h2>npm run build (tsc --noEmit &amp;&amp; vite build)</h2><pre>
+&gt; day-12-ticket-ui@1.0.0 build
+&gt; tsc --noEmit &amp;&amp; vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.38 kB │ gzip:  0.28 kB
+dist/assets/index-C_x-sBfN.css    2.00 kB │ gzip:  0.89 kB
+dist/assets/index-LXMhm9lq.js   235.23 kB │ gzip: 72.85 kB
+✓ built in 945ms</pre></div><div class='cell'><h2>Playwright chromium vs secured API (python scripts/local_env.py npm.cmd test)</h2><pre>
+&gt; day-12-ticket-ui@1.0.0 test
+&gt; playwright test
+
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests\auth.spec.ts:13:1 › invalid credentials are rejected; employee sees only own tickets (1.8s)
+  ✓  2 tests\auth.spec.ts:26:1 › agent can see both employee tickets and change status (620ms)
+  ✓  3 tests\auth.spec.ts:47:1 › comments are attributed to the signed-in agent (739ms)
+  ✓  4 tests\auth.spec.ts:57:1 › employee API calls against another employee ticket are denied (249ms)
+
+  4 passed (4.5s)</pre></div><div class='cell'><h2>Backend regression: python -m pytest -v (summary line)</h2><pre>35 passed, 1 warning in 16.32s</pre></div></div>

@@ -1,0 +1,147 @@
+{
+  "chatsdk": {
+    "at": "2026-12-03T15:02:40.930Z",
+    "midStreamCaptured": true,
+    "samples": [
+      {
+        "ms": 190,
+        "status": "submitted",
+        "chars": 0
+      },
+      {
+        "ms": 14501,
+        "status": "streaming",
+        "chars": 107
+      },
+      {
+        "ms": 14693,
+        "status": "streaming",
+        "chars": 224
+      },
+      {
+        "ms": 14804,
+        "status": "streaming",
+        "chars": 331
+      },
+      {
+        "ms": 14927,
+        "status": "streaming",
+        "chars": 426
+      },
+      {
+        "ms": 15040,
+        "status": "streaming",
+        "chars": 544
+      },
+      {
+        "ms": 15157,
+        "status": "streaming",
+        "chars": 649
+      },
+      {
+        "ms": 15271,
+        "status": "ready",
+        "chars": 649
+      }
+    ],
+    "alert": 0
+  },
+  "reactChat": {
+    "at": "2026-12-03T15:03:13.588Z",
+    "midStreamCaptured": true,
+    "samples": [
+      {
+        "ms": 135,
+        "chars": 0,
+        "busy": true
+      },
+      {
+        "ms": 19549,
+        "chars": 7,
+        "busy": true
+      },
+      {
+        "ms": 19655,
+        "chars": 100,
+        "busy": true
+      },
+      {
+        "ms": 19873,
+        "chars": 326,
+        "busy": true
+      },
+      {
+        "ms": 19981,
+        "chars": 417,
+        "busy": true
+      },
+      {
+        "ms": 20086,
+        "chars": 501,
+        "busy": true
+      },
+      {
+        "ms": 20316,
+        "chars": 610,
+        "busy": true
+      },
+      {
+        "ms": 20426,
+        "chars": 721,
+        "busy": true
+      },
+      {
+        "ms": 20546,
+        "chars": 839,
+        "busy": true
+      },
+      {
+        "ms": 20655,
+        "chars": 868,
+        "busy": false
+      }
+    ],
+    "network": [
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/chat",
+        "status": 200,
+        "contentType": "text/plain; charset=utf-8",
+        "cacheControl": "no-store",
+        "timing": {
+          "startTime": 1796310172401.2861,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.733,
+          "responseStart": 84.948,
+          "responseEnd": 20504.833
+        }
+      }
+    ],
+    "fallback": false
+  },
+  "triage": {
+    "at": "2026-12-03T15:03:35.068Z",
+    "attempts": [
+      {
+        "attempt": 1,
+        "mode": "suggestion",
+        "metrics": {
+          "provider": "gemini",
+          "attempts": 1,
+          "valid": true,
+          "input_tokens": 98,
+          "output_tokens": 48,
+          "latency_ms": 17391
+        },
+        "suggestion": {
+          "category": "network",
+          "priority": "high"
+        }
+      }
+    ]
+  }
+}

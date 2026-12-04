@@ -1,0 +1,13 @@
+npm warn deprecated @opentelemetry/sdk-trace-base@1.30.1: Use @opentelemetry/sdk-trace package
+
+added 225 packages, and audited 226 packages in 42s
+
+21 packages are looking for funding
+  run `npm fund` for details
+
+30 vulnerabilities (20 moderate, 10 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.

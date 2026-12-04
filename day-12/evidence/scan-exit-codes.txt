@@ -1,0 +1,6 @@
+bandit-before exit=0
+bandit-after exit=1
+pip-audit-before exit=0
+pip-audit-after exit=0
+npm-audit-before exit=1
+npm-audit-after exit=1

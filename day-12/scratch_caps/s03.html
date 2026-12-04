@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font:14px Consolas,'Courier New',monospace;color:#111;width:var(--w,1000px)}
+h1{font:600 20px Segoe UI,Arial;margin:0;padding:14px 20px;background:#1a2b44;color:#fff}
+.meta{font:12px Segoe UI,Arial;color:#333;background:#eef2f7;padding:6px 20px;border-bottom:1px solid #c5ccd6}
+.grid{display:grid}.cell{padding:10px 20px;border-bottom:1px solid #ddd;border-right:1px solid #ddd;min-width:0}
+.cell h2{font:600 15px Segoe UI,Arial;margin:0 0 6px;color:#0b3d6b;white-space:pre-wrap}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;line-height:1.35}:root{--w:1000px}.grid{grid-template-columns:repeat(1,1fr)}</style><h1>Screenshot 3 - /tasks ownership: 401 vs 403 vs success</h1><div class=meta>Rendered report of real captured output (not a terminal window). Captured 2026-12-01/02, Windows 11, Python 3.12.16. Source: evidence/api-verification.txt (live local API on 127.0.0.1:8012; task created by the second employee).</div><div class=grid><div class='cell'><h2>PATCH /tasks/{id} per actor, then ticket-list scoping</h2><pre>PATCH /tasks/1 | anonymous | HTTP 401
+PATCH /tasks/1 | other employee | HTTP 403
+PATCH /tasks/1 | owner | HTTP 200
+PATCH /tasks/1 | agent | HTTP 200
+employee ticket list | HTTP 200 | total=1
+agent ticket list | HTTP 200 | total=2</pre></div></div>
