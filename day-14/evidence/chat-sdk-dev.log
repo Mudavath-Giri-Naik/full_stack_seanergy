@@ -1,0 +1,17 @@
+
+> dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+▲ Next.js 16.5.0 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 3.7s
+✓ Running next.config took 62ms
+
+✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.
+✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable.
+ GET / 200 in 1273ms (next.js: 590ms, application-code: 683ms)
+ GET / 200 in 99ms (next.js: 7ms, application-code: 92ms)
+ GET / 200 in 309ms (next.js: 21ms, application-code: 289ms)
+ GET / 200 in 139ms (next.js: 8ms, application-code: 131ms)
+ POST /api/chat 200 in 15.0s (next.js: 635ms, application-code: 14.4s)

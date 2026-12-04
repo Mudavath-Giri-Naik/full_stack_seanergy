@@ -1,0 +1,24 @@
+﻿PS> claude -p "How does React retrieve and refresh role-scoped counts? Cite file paths." --allowedTools "Read Glob Grep"   (cwd: isolated copy WITH trimmed AGENTS.md/CLAUDE.md, 2026-12-03T10:59:31Z)
+React doesn't work out the role scoping. It sends the same request for every user, and the backend decides which tickets count based on who is logged in.
+
+## Getting the counts
+
+1. **Component:** `SlaSummary` in `frontend/src/components/Sla.tsx:7` calls `useResource<Summary>('/tickets/sla-summary')`. The response shape is `{total, active, overdue, completed}` (`Sla.tsx:5`). It shows each entry from `Object.entries(summary.data)` and uses `Feedback` for loading and error states.
+2. **Where it appears:** `TicketList` renders `<SlaSummary/>` above the filters (`frontend/src/components/TicketList.tsx:4`). It takes no props, so the list's status, priority and page settings don't affect it.
+3. **Fetch hook:** `frontend/src/hooks/useResource.ts` stores `data`, `loading` and `error`. It fetches inside a `useEffect` keyed on `[path, version]` and cancels the request with an `AbortController` when the component unmounts or the request is replaced.
+4. **Who is asking:** `api()` in `frontend/src/lib/api.ts:15-19` adds `Authorization: Bearer <token>`. The token is set with `setToken` after login (`frontend/src/main.tsx:4`). The token is the only thing that tells the server who the user is.
+5. **Role filtering on the server:** `sla_summary` in `fs-api/day10/api.py:166-173` sets `scope=[] if user.role=='agent' else [Ticket.user_id==user.id]`. That scope applies to all four counts. Agents get totals for every ticket; employees get only their own. The tests confirm this per role and check that filters and pagination don't change the counts (`fs-api/tests/test_day13_sla.py:23-24`, `fs-api/tests/test_day13_sla_edges.py:53-67`).
+
+## Refreshing them
+
+- **Every 30 seconds:** `Sla.tsx:7` sets `setInterval(summary.reload, 30000)` and clears it on unmount. `reload` comes from `useCallback(..., [])` in `useResource.ts:5`, so it stays the same function and the timer isn't restarted on each render. `TicketList` has its own separate 30-second timer for the list (`TicketList.tsx:3`).
+- **How `reload` triggers a fetch:** it increases `version`. That re-runs the effect, which cancels the request in flight, clears the old data, shows the loading state and fetches again (`useResource.ts:6-8`).
+- **On remount:** `main.tsx:2` renders `TicketList` only when `view==='list'`. Coming back from the detail or create view mounts `SlaSummary` again, so it fetches fresh counts.
+- **Manually:** `Feedback` gets `retry={summary.reload}`, so a retry after an error fetches again.
+
+## Gaps to be aware of
+
+- **Not updated by edits:** nothing calls `SlaSummary`'s reload after a ticket's status changes or a ticket is created. `TicketDetail.tsx` and `TicketForm.tsx` only reload their own data. If an agent closes a ticket, the counts on screen catch up only when the user goes back to the list (remount) or the next 30-second tick arrives.
+- **Flicker:** every reload calls `setData(null)` first (`useResource.ts:6`), so the dashboard goes blank and shows loading every 30 seconds instead of keeping the old numbers until the new ones arrive.
+- **Same filtering written twice:** the role check is in both `list_tickets` (`api.py:161`) and `sla_summary` (`api.py:169`), so the two need to be kept in sync by hand.
+exit=0

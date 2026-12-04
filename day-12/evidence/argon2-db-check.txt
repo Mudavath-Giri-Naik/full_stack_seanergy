@@ -1,0 +1,4 @@
+anita@example.test         role=employee  hash=$argon2id$v=19$m=65536,t=3,p=4$<salt+digest redacted> (97 chars)
+ravi@example.test          role=employee  hash=$argon2id$v=19$m=65536,t=3,p=4$<salt+digest redacted> (97 chars)
+agent@example.test         role=agent     hash=$argon2id$v=19$m=65536,t=3,p=4$<salt+digest redacted> (97 chars)
+practice-157e4b32@example.test role=employee  hash=$argon2id$v=19$m=65536,t=3,p=4$<salt+digest redacted> (97 chars)

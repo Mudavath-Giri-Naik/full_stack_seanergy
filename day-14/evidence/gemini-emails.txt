@@ -1,0 +1,5 @@
+{"case": 1, "name": "Alex Example", "company": "Northwind Labs", "intent": "Please arrange a product demo.", "input_tokens": 33, "output_tokens": 21}
+{"case": 2, "name": "Jamie Example", "company": "Contoso Training", "intent": "Request a refund.", "input_tokens": 31, "output_tokens": 19}
+{"case": 3, "name": "Taylor Example", "company": "Fabrikam Lab", "intent": "Request a password reset.", "input_tokens": 33, "output_tokens": 21}
+{"case": 4, "name": "Morgan Example", "company": "Alpine Practice", "intent": "Ask for pricing", "input_tokens": 30, "output_tokens": 17}
+{"case": 5, "name": "Casey Example", "company": "Adventure Training", "intent": "Report a delayed delivery.", "input_tokens": 31, "output_tokens": 19}

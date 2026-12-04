@@ -1,0 +1,6 @@
+﻿2810366 speckit_4_implement
+d8f9e9f speckit_3_tasks
+f6e7644 speckit_2_plan
+42a22cd speckit_1_constitution
+c3a57bd specify init --integration claude
+d7d85d4 Day 12 baseline + Day 13 constitution and spec

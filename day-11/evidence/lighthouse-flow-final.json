@@ -1,0 +1,27 @@
+[
+ {
+  "name": "Ticket list",
+  "score": 1,
+  "failed": []
+ },
+ {
+  "name": "React practice (TaskCard + filter bar)",
+  "score": 1,
+  "failed": []
+ },
+ {
+  "name": "Create ticket form",
+  "score": 1,
+  "failed": []
+ },
+ {
+  "name": "Create ticket form with validation error",
+  "score": 1,
+  "failed": []
+ },
+ {
+  "name": "Ticket detail",
+  "score": 1,
+  "failed": []
+ }
+]

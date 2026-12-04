@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font:14px Consolas,'Courier New',monospace;color:#111;width:var(--w,1000px)}
+h1{font:600 20px Segoe UI,Arial;margin:0;padding:14px 20px;background:#1a2b44;color:#fff}
+.meta{font:12px Segoe UI,Arial;color:#333;background:#eef2f7;padding:6px 20px;border-bottom:1px solid #c5ccd6}
+.grid{display:grid}.cell{padding:10px 20px;border-bottom:1px solid #ddd;border-right:1px solid #ddd;min-width:0}
+.cell h2{font:600 15px Segoe UI,Arial;margin:0 0 6px;color:#0b3d6b;white-space:pre-wrap}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;line-height:1.35}:root{--w:1150px}.grid{grid-template-columns:repeat(2,1fr)}</style><h1>Screenshot 8 - Bandit SAST: BEFORE (baseline) vs AFTER (current)</h1><div class=meta>Bandit 1.9.4, Python 3.12.16, 2026-12-01. Sources: evidence/bandit-before|after.txt/.json (exit 0 / exit 1). Triage: the single Low B105 is a false positive (token_type literal &quot;bearer&quot;); it is not suppressed.</div><div class=grid><div class='cell'><h2>BEFORE: bandit -r reference/before/fs-api/day10   (exit 0)</h2><pre>Run started:2026-12-01 18:34:36.073112+00:00
+	Total lines of code: 229
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0</pre></div><div class='cell'><h2>AFTER: bandit -r fs-api/day10 fs-api/day12   (exit 1 = 1 finding)</h2><pre>Run started:2026-12-01 18:34:36.470925+00:00
+&gt;&gt; Issue: [B105:hardcoded_password_string] Possible hardcoded password: &#x27;bearer&#x27;
+   Severity: Low   Confidence: Medium
+   Location: fs-api/day10\api.py:107:39
+	Total lines of code: 330
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 0</pre></div></div>

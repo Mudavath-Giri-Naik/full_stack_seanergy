@@ -1,0 +1,8 @@
+--- BEFORE upgrade (copy of Day 12 DB)
+alembic_version: [('day12_auth',)]
+tickets columns: [('id', 'INTEGER', 'NOT NULL'), ('title', 'VARCHAR(120)', 'NOT NULL'), ('description', 'VARCHAR(2000)', 'NOT NULL'), ('status', 'VARCHAR(20)', 'NOT NULL'), ('priority', 'VARCHAR(10)', 'NOT NULL'), ('user_id', 'INTEGER', 'NOT NULL')]
+ticket count: 2 | comment count: 2
+  ticket (1, 'high', 'open')
+  ticket (2, 'high', 'resolved')
+comments per ticket: [(1, 2)]
+foreign_key_check: []

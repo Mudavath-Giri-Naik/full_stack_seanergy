@@ -1,0 +1,30 @@
+$ python -m pytest tests/test_day13_sla_edges.py -v --tb=short  (before fix)
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\full_stack_seanergy\day-13\fs-api\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\full_stack_seanergy\day-13\fs-api
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_day13_sla_edges.py::test_weekend_is_counted_in_calendar_hours PASSED [ 16%]
+tests/test_day13_sla_edges.py::test_timestamps_are_explicit_utc FAILED   [ 33%]
+tests/test_day13_sla_edges.py::test_summary_agrees_with_ticket_at_exact_boundary PASSED [ 50%]
+tests/test_day13_sla_edges.py::test_summary_independent_of_pagination_and_filters PASSED [ 66%]
+tests/test_day13_sla_edges.py::test_client_cannot_set_or_change_tracking_start PASSED [ 83%]
+tests/test_day13_sla_edges.py::test_employee_cannot_resolve_or_view_others PASSED [100%]
+
+================================== FAILURES ===================================
+______________________ test_timestamps_are_explicit_utc _______________________
+tests\test_day13_sla_edges.py:35: in test_timestamps_are_explicit_utc
+    assert parse(body[key]).utcoffset() == timedelta(0), (key, body[key])
+E   AssertionError: ('created_at', '2026-12-03T10:45:26.892684')
+E   assert None == datetime.timedelta(0)
+E    +  where None = <built-in method utcoffset of datetime.datetime object at 0x000001964B693690>()
+E    +    where <built-in method utcoffset of datetime.datetime object at 0x000001964B693690> = datetime.datetime(2026, 12, 3, 10, 45, 26, 892684).utcoffset
+E    +      where datetime.datetime(2026, 12, 3, 10, 45, 26, 892684) = parse('2026-12-03T10:45:26.892684')
+E    +  and   datetime.timedelta(0) = timedelta(0)
+=========================== short test summary info ===========================
+FAILED tests/test_day13_sla_edges.py::test_timestamps_are_explicit_utc - Asse...
+========================= 1 failed, 5 passed in 9.34s =========================
+exit=1

@@ -1,0 +1,9 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "question": "What should an employee check when a VPN connection fails?",
+  "text": "When a VPN connection fails, an employee should check the following in this order:\n\n1.  **Internet Connectivity:** Ensure your local Wi-Fi or Ethernet is active and you can load a public website (like Google).\n2.  **Credentials:** Double-check your username and password. Ensure your **Multi-Factor Authentication (MFA)** prompt hasn't expired or been missed on your mobile device.\n3.  **VPN Gateway/Server Address:** Verify that the server address in the VPN client settings is correct and has no typos.\n4.  **Client Software:** Ensure the VPN application is updated. Try quitting the application entirely and restarting it.\n5.  **System Restart:** Reboot your computer to clear cached network settings or stuck background processes.\n6.  **Network Restrictions:** If on public Wi-Fi (hotel/cafe), the network may block VPN protocols. Try using a mobile hotspot to test.\n7.  **Home Router:** If working from home, restart your router/modem to clear potential IP conflicts.\n\n**If the issue persists, contact your IT help desk, as the VPN server may be down or your account may be locked.**",
+  "input_tokens": 27,
+  "output_tokens": 243,
+  "latency_ms": 17359
+}

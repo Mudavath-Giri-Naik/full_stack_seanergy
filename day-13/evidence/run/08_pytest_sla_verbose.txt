@@ -1,0 +1,26 @@
+$ python -m pytest tests/test_day13_sla.py tests/test_day13_sla_edges.py -v
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\full_stack_seanergy\day-13\fs-api\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\full_stack_seanergy\day-13\fs-api
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/test_day13_sla.py::test_deadline_weekend[high-24] PASSED           [  7%]
+tests/test_day13_sla.py::test_deadline_weekend[medium-48] PASSED         [ 14%]
+tests/test_day13_sla.py::test_deadline_weekend[low-72] PASSED            [ 21%]
+tests/test_day13_sla.py::test_overdue[open-True] PASSED                  [ 28%]
+tests/test_day13_sla.py::test_overdue[in_progress-True] PASSED           [ 35%]
+tests/test_day13_sla.py::test_overdue[resolved-False] PASSED             [ 42%]
+tests/test_day13_sla.py::test_overdue[closed-False] PASSED               [ 50%]
+tests/test_day13_sla.py::test_sla_api PASSED                             [ 57%]
+tests/test_day13_sla_edges.py::test_weekend_is_counted_in_calendar_hours PASSED [ 64%]
+tests/test_day13_sla_edges.py::test_timestamps_are_explicit_utc PASSED   [ 71%]
+tests/test_day13_sla_edges.py::test_summary_agrees_with_ticket_at_exact_boundary PASSED [ 78%]
+tests/test_day13_sla_edges.py::test_summary_independent_of_pagination_and_filters PASSED [ 85%]
+tests/test_day13_sla_edges.py::test_client_cannot_set_or_change_tracking_start PASSED [ 92%]
+tests/test_day13_sla_edges.py::test_employee_cannot_resolve_or_view_others PASSED [100%]
+
+============================= 14 passed in 12.95s =============================
+exit=0

@@ -1,0 +1,13 @@
+
+> day-12-ticket-ui@1.0.0 test
+> playwright test
+
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests\auth.spec.ts:13:1 › invalid credentials are rejected; employee sees only own tickets (1.8s)
+  ✓  2 tests\auth.spec.ts:26:1 › agent can see both employee tickets and change status (620ms)
+  ✓  3 tests\auth.spec.ts:47:1 › comments are attributed to the signed-in agent (739ms)
+  ✓  4 tests\auth.spec.ts:57:1 › employee API calls against another employee ticket are denied (249ms)
+
+  4 passed (4.5s)

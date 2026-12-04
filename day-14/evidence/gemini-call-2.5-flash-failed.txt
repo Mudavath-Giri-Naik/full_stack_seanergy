@@ -1,0 +1,1 @@
+Exercise unavailable: ClientError (check approved provider, model, network and credentials).

@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font:14px Consolas,'Courier New',monospace;color:#111;width:var(--w,1000px)}
+h1{font:600 20px Segoe UI,Arial;margin:0;padding:14px 20px;background:#1a2b44;color:#fff}
+.meta{font:12px Segoe UI,Arial;color:#333;background:#eef2f7;padding:6px 20px;border-bottom:1px solid #c5ccd6}
+.grid{display:grid}.cell{padding:10px 20px;border-bottom:1px solid #ddd;border-right:1px solid #ddd;min-width:0}
+.cell h2{font:600 15px Segoe UI,Arial;margin:0 0 6px;color:#0b3d6b;white-space:pre-wrap}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;line-height:1.35}:root{--w:1150px}.grid{grid-template-columns:repeat(2,1fr)}</style><h1>Screenshot 9 - pip-audit: BEFORE (baseline manifest) vs AFTER (current manifest)</h1><div class=meta>pip-audit 2.10.1, 2026-12-01. Advisory service reachable (resolved package lists below show a real run, not a network failure). Sources: evidence/pip-audit-before|after.json/.txt, pip-resolved-*.txt. Exit 0 / 0.</div><div class=grid><div class='cell'><h2>BEFORE: pip-audit -r reference/before/fs-api/requirements.txt (exit 0)
+27 packages resolved</h2><pre>No known vulnerabilities found
+
+Resolved: fastapi==0.165.0  uvicorn==0.55.0  sqlalchemy==2.0.58  alembic==1.20.1  httpx==0.29.0  pytest==9.2.0  httpcore==1.0.9  pluggy==1.7.0  annotated-doc==0.0.7  anyio==4.16.0  click==8.5.1  colorama==0.4.6  greenlet==3.5.6  h11==0.16.0  idna==3.20  iniconfig==2.3.1  opentelemetry-api==1.45.3  pydantic==2.14.4  pydantic-core==2.50.5  annotated-types==0.8.0  pygments==2.21.0  starlette==1.10.0  typing-extensions==4.16.0  typing-inspection==0.4.5  certifi==2026.11.20  mako==1.4.3  markupsafe==3.0.4</pre></div><div class='cell'><h2>AFTER: pip-audit -r fs-api/requirements.txt (exit 0)
+33 packages resolved</h2><pre>No known vulnerabilities found
+
+Resolved: fastapi==0.165.0  uvicorn==0.55.0  sqlalchemy==2.0.58  alembic==1.20.1  httpx==0.29.0  pytest==9.2.0  pyjwt==2.15.1  httpcore==1.0.9  pluggy==1.7.0  argon2-cffi==25.1.0  python-multipart==0.0.34  annotated-doc==0.0.7  anyio==4.16.0  click==8.5.1  colorama==0.4.6  greenlet==3.5.6  h11==0.16.0  idna==3.20  iniconfig==2.3.1  opentelemetry-api==1.45.3  pydantic==2.14.4  pydantic-core==2.50.5  annotated-types==0.8.0  pygments==2.21.0  starlette==1.10.0  typing-extensions==4.16.0  typing-inspection==0.4.5  argon2-cffi-bindings==26.2.0  cffi==2.1.1  certifi==2026.11.20  mako==1.4.3  markupsafe==3.0.4  pycparser==3.12</pre></div></div>

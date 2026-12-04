@@ -1,0 +1,25 @@
+import {chromium} from '@playwright/test';
+import fs from 'fs';
+const c=JSON.parse(fs.readFileSync('../.local-training.json','utf8'));
+const out='../scratch_caps/';
+const b=await chromium.launch();
+async function login(p,email,pw){await p.goto('http://localhost:5174/');await p.getByLabel('Email',{exact:true}).fill(email);await p.getByLabel('Password',{exact:true}).fill(pw);await p.getByRole('button',{name:'Sign in',exact:true}).click();}
+let p=await (await b.newContext({viewport:{width:1000,height:700}})).newPage();
+await login(p,'anita@example.test',c.EMPLOYEE_PASSWORD);
+await p.getByText('Anita Rao | employee').waitFor();
+await p.getByText('Anita Rao: workstation access').waitFor();
+await p.waitForTimeout(500);
+await p.screenshot({path:out+'emp-list.png',fullPage:true});
+p=await (await b.newContext({viewport:{width:1000,height:700}})).newPage();
+await login(p,'agent@example.test',c.AGENT_PASSWORD);
+await p.getByText('Ravi Kumar: workstation access').waitFor();
+await p.waitForTimeout(500);
+await p.screenshot({path:out+'agent-list.png',fullPage:true});
+await p.getByRole('button',{name:/Ravi Kumar: workstation access/}).click();
+const cur=await p.getByLabel('Change status').inputValue();
+await p.getByLabel('Change status').selectOption(cur==='resolved'?'in_progress':'resolved');
+await p.getByRole('button',{name:'Save status'}).click();
+await p.getByText('Status updated.').waitFor();
+await p.waitForTimeout(600);
+await p.screenshot({path:out+'agent-detail.png',fullPage:true});
+await b.close();

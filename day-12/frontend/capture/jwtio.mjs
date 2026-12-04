@@ -1,0 +1,13 @@
+import {chromium} from '@playwright/test';
+import fs from 'fs';
+const tok=fs.readFileSync(process.argv[2],'utf8').trim();
+const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1400,height:1500}})).newPage();
+await p.goto('https://jwt.io/',{timeout:30000,waitUntil:'domcontentloaded'});
+await p.waitForTimeout(3000);
+const ed=p.locator('textarea, [contenteditable="true"]').first();
+await ed.click();await p.keyboard.press('Control+A');await p.keyboard.press('Delete');
+await p.keyboard.insertText(tok);
+await p.waitForTimeout(2500);
+await p.mouse.wheel(0,380);await p.waitForTimeout(500);
+await p.screenshot({path:'../scratch_caps/jwtio-decoded.png'});
+await b.close();

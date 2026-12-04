@@ -1,0 +1,13 @@
+If
+[attempt 1 failed: ReadError ; retrying in 5s]
+When a VPN connection fails, please perform the following checks in this order:
+
+1.  **Internet Connectivity:** Ensure your device is connected to a stable Wi-Fi or cellular network. Try loading a public website (e.g., google.com) in your browser.
+2.  **Credentials:** Double-check your username and password. Ensure your account is not locked and that your password hasn't expired.
+3.  **Multi-Factor Authentication (MFA):** Check your mobile device for an authentication prompt or code. The connection will time out if the MFA request isn't approved promptly.
+4.  **Client Software:** Ensure your VPN client (e.g., Cisco AnyConnect, GlobalProtect) is updated to the latest version. Restart the application or your computer.
+5.  **Local Network Restrictions:** If you are on public Wi-Fi (hotel, cafe), the network may be blocking VPN protocols. Try using a mobile hotspot to test.
+6.  **Server Address:** Confirm that the "Gateway" or "Server Address" in the VPN settings is correct.
+
+**Safety Note:** Never share your password or MFA codes with anyone, including IT staff. Only download VPN software from official company portals. If the issue persists, contact your internal IT Help Desk.
+[gemini gemini-3-flash-preview] chunks=12 first_chunk_ms=15406 total_ms=16500

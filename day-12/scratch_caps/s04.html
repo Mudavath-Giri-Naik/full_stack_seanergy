@@ -1,0 +1,116 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font:14px Consolas,'Courier New',monospace;color:#111;width:var(--w,1000px)}
+h1{font:600 20px Segoe UI,Arial;margin:0;padding:14px 20px;background:#1a2b44;color:#fff}
+.meta{font:12px Segoe UI,Arial;color:#333;background:#eef2f7;padding:6px 20px;border-bottom:1px solid #c5ccd6}
+.grid{display:grid}.cell{padding:10px 20px;border-bottom:1px solid #ddd;border-right:1px solid #ddd;min-width:0}
+.cell h2{font:600 15px Segoe UI,Arial;margin:0 0 6px;color:#0b3d6b;white-space:pre-wrap}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;line-height:1.35} .md{padding:10px 24px;font:14px Segoe UI,Arial;box-sizing:border-box;width:100%} code,pre{font:13px Consolas,monospace;background:#f4f6f8} pre{padding:8px} td,th{border:1px solid #bbb;padding:4px 8px;text-align:left;vertical-align:top} table{border-collapse:collapse;font-size:13px}</style><h1>Screenshot 4 - AI login-endpoint draft review (Claude Code, claude-sonnet-5-5)</h1><div class=meta>Rendered from evidence/ai-review.md (saved prompt, draft response, flaws, changes). Tool: Claude Code. Cursor not used. Draft never executed.</div><div class=md><h1>AI-assisted login endpoint review (Day 12)</h1>
+<p><strong>Tool used:</strong> Claude Code (model <code>claude-sonnet-5-5</code>), the same session that executed this lab. Cursor was <strong>not</strong> used.
+<strong>Date:</strong> 2026-12-02. The draft below is text only. I did not save it as a source file, run it or add it to the repo.</p>
+<h2>Prompt (exact, from the lab document)</h2>
+<blockquote>
+<p>Propose a FastAPI login endpoint for the existing user model. Explain how it handles password hashing, token expiry, key storage, failure responses and current-user authorization. Keep changes focused and identify security trade-offs.</p>
+</blockquote>
+<p>Note: the task asked Claude Code for an insecure draft to review. So Claude Code deliberately wrote the naive tutorial-style version below, ignoring the repository's <code>CLAUDE.md</code> rules. It is not what Claude Code would produce when following those rules. The draft was written inside the coding session, not in a separate chat.</p>
+<h2>Response (draft, never executed)</h2>
+<pre><code class="language-python"># DRAFT - NOT RUN, NOT COMMITTED
+import hashlib, jwt, datetime
+from fastapi import FastAPI, Depends, HTTPException
+from sqlalchemy import text
+
+SECRET = &quot;supersecret&quot;                       # (1)
+
+@app.post(&quot;/login&quot;)
+def login(email: str, password: str, db=Depends(get_db)):          # (2)
+    pw = hashlib.md5(password.encode()).hexdigest()                 # (3)
+    row = db.execute(text(f&quot;SELECT * FROM users WHERE email='{email}' AND password_hash='{pw}'&quot;)).first()  # (4)
+    if not row:
+        raise HTTPException(404, &quot;No such user or wrong password&quot;)  # (5)
+    token = jwt.encode({&quot;sub&quot;: row.id, &quot;role&quot;: row.role}, SECRET)   # (6)
+    return {&quot;token&quot;: token, &quot;user&quot;: dict(row._mapping)}             # (7)
+
+def current_user(token: str):
+    return jwt.decode(token, SECRET, options={&quot;verify_signature&quot;: False})  # (8)
+</code></pre>
+<p>Trade-off the draft claimed: "simple, no dependencies beyond PyJWT, fast to read."</p>
+<h2>Flaws I found</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Flaw</th>
+<th>Risk / OWASP 2025</th>
+<th>Secure implementation in this repo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hardcoded signing key</td>
+<td>A04 Cryptographic Failures, A02 Misconfiguration</td>
+<td><code>JWT_SECRET</code> read from the environment, at least 32 characters, else <code>RuntimeError</code> (<code>day12/security.py:secret</code>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Credentials in the query string, so they land in logs, history and proxies</td>
+<td>A04/A09</td>
+<td>Form body on <code>POST /token</code> via <code>OAuth2PasswordRequestForm</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MD5, unsalted and fast</td>
+<td>A04</td>
+<td>Argon2id (<code>argon2-cffi</code>), per-password salt, stored hash starts <code>$argon2id$v=19$m=65536,t=3,p=4$</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>SQL built by f-string, so <code>' OR 1=1 --</code> rewrites the query</td>
+<td>A05 Injection</td>
+<td><code>select(User).where(User.email==form.username.lower())</code> binds the value. The SQLi-style login probe returns 401</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Distinct 404 message, so it enumerates accounts</td>
+<td>A07</td>
+<td>One generic 401 <code>Invalid credentials</code> with a <code>WWW-Authenticate</code> header, for both an unknown user and a wrong password</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Role in the token, no <code>exp</code>/<code>iat</code>/<code>iss</code>/<code>aud</code>, algorithm left to default</td>
+<td>A07, A01</td>
+<td>Claims <code>sub, iat, exp(30 min), iss, aud</code>. The role is <strong>not</strong> in the token and is re-read from the DB on every request</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Returns the whole row, including <code>password_hash</code></td>
+<td>A04/A01</td>
+<td><code>TokenOut</code> returns only <code>access_token</code> and <code>token_type</code>. <code>UserOut</code> has no password fields</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>verify_signature: False</code>, so any forged token is accepted</td>
+<td>A07 Authentication Failures</td>
+<td><code>jwt.decode(..., algorithms=['HS256'], issuer=, audience=, options={'require': [...]})</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>No ownership or role check anywhere after login</td>
+<td>A01 Broken Access Control</td>
+<td><code>owned_task</code>/<code>owned_ticket</code>, <code>owner()</code> and <code>agent()</code> on every object route, with 401 and 403 tests</td>
+</tr>
+<tr>
+<td>10</td>
+<td>No throttling or lockout</td>
+<td>A06/A07</td>
+<td><strong>Not implemented.</strong> Outstanding production control</td>
+</tr>
+</tbody>
+</table>
+<h2>What changed after the review</h2>
+<ul>
+<li>I rejected the draft in full. I did not merge any lines from it.</li>
+<li>I compared each flaw with the existing secure code. The repository already contained fixes for 1 to 9.</li>
+<li>I added tests that target the draft's flaws:</li>
+<li><code>tests/test_day12_extra.py::test_forged_and_malformed_tokens_rejected</code> covers the <code>alg:none</code>, wrong-secret, wrong-aud/iss, missing-exp, HS512 and unknown-user tokens that flaw 8 would accept.</li>
+<li>The same file adds privilege-escalation, scoping, legacy-row and no-password-field tests.</li>
+<li>I made no source changes to the login code. The review confirmed the controls that were already there. Flaw 10 (rate limiting) stays open.</li>
+</ul></div>

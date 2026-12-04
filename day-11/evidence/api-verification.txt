@@ -1,0 +1,14 @@
+﻿Practice API: python -m uvicorn day10.api:app --host localhost --port 8010 (DATABASE_URL=sqlite:///day11_practice.db). Ports 8000/8001 are used by existing Day 10 servers and were not touched.
+GET /tasks -> 200 []
+GET /users -> 200 [{"name":"Anita Rao","email":"anita@example.test","id":1},{"name":"Ravi Kumar","email":"ravi@example.test","id":2}]
+GET /tickets -> 200 {"items":[{"title":"VPN connection fails","description":"VPN disconnects after sign-in","priority":"high","user_id":1,"id":1,"status":"open"},{"title":"Request IDE license","description":"Need IDE access for development","priority":"medium","user_id":2,"id":2,"status":"in_progress"},{"title":"Mouse replacement","description":"Scroll wheel not responding","priority":"low","user_id":1,"id":3,"status":"resolved"},{"title":"Build pipeline timeout","description":"CI build exceeds time limit","priority":"high","user_id":2,"id":4,"status":"open"}],"total":4,"offset":0,"limit":20}
+OPTIONS /tickets (Origin http://localhost:5173) -> 200
+  vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network
+  access-control-allow-methods: GET, POST, PATCH, PUT, DELETE, OPTIONS
+  access-control-max-age: 600
+  access-control-allow-headers: Accept, Accept-Language, Content-Language, Content-Type
+  access-control-allow-origin: http://localhost:5173
+  Content-Length: 2
+  Content-Type: text/plain; charset=utf-8
+  Date: Tue, 01 Dec 2026 13:34:35 GMT
+  Server: uvicorn

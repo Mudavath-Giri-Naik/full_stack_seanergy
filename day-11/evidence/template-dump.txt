@@ -1,0 +1,87 @@
+﻿[Title] Day 11 � Frontend Engineering with AI
+[] Sample submission for reference; local execution evidence and results are to be completed and confirmed before submission.
+[Heading1] 1. Learning objectives and plan
+[] My focus for Day 11 is to connect a React and TypeScript frontend to the ticket management API from Day 10. I use components, props, state and effects to build the UI, handle API failures and review accessibility and maintainability.
+[] Training time: 300 minutes � 83 minutes video, 182 minutes practical work, 25 minutes knowledge check and 10 minutes kickoff/tool check.
+[Heading1] 2. Video learning notes
+[Heading2] React fundamentals (35 minutes)
+[] React 19 Crash Course for Beginners 2026 (Learn in 90 Minutes)https://www.youtube.com/watch?v=tqjJrXd27m4Viewing: first 35 minutes; confirm chapter boundary with instructor.
+[] My key takeaway is that JSX describes the UI, props pass information from parents, useState stores changing values and useEffect synchronizes the component with external systems. Stable keys help React identify list items.
+[Heading2] Connecting React to an API (29 minutes)
+[] Python FastAPI Tutorial � Corey Schaferhttps://www.youtube.com/watch?v=iukOehU5aF4Viewing: 04:28:18�04:56:21.
+[] The lesson topic is sending JSON using fetch and checking response status. I apply the same pattern in React using effects, controlled inputs and separate loading, empty and error states.
+[Heading2] AI-assisted UI generation (19 minutes)
+[] Cursor 2.0 Full-Stack App Build with Composer 1, Parallel Agents, and Native Browser � Vibe Coding with Namanhttps://www.youtube.com/watch?v=eQD5NncxXgEViewing: full video; TestSprite section is optional.
+[] My review approach is to compare agent outputs, inspect the UI in the native browser, select the affected element and request a focused fix. I check labels, keyboard access, duplicated logic and component size rather than accepting generated code blindly.
+[Heading1] 3. React fundamentals � practical exercise
+[] I created a React 19 + Vite + TypeScript project. My practice screen includes a counter with increment/reset, a controlled task form and a list of TaskCard components. Each card receives its task through props; I use task.id as its key. UI changes are driven by state rather than direct DOM manipulation.
+[] Main files: src/components/TaskPractice.tsx, TaskCard.tsx and src/main.tsx.
+[] My counter uses setCount(c => c + 1), while the task form uses useState for input and the list is loaded through useEffect in useResource.
+[Heading2] Screenshot 1 � Counter and task list
+<TABLE 1: 1x1>
+  | [[SCREENSHOT_01]]
+[Heading1] 4. API integration � practical exercise
+[] I use the Day 10 persistent FastAPI /tasks endpoints. My fetch helper sends JSON, checks response.ok and surfaces Problem Details errors. The form sends POST /tasks and reloads the list after successful creation. I configure VITE_API_BASE_URL in .env.local and allow localhost:5173 through FastAPI CORSMiddleware.
+[Heading2] Screenshot 2 � GET and POST requests in browser DevTools
+<TABLE 2: 1x1>
+  | [[SCREENSHOT_02]]
+[Heading1] 5. Loading, empty and error states
+[] I separated request state from display components. useResource starts a request in useEffect, aborts old requests when dependencies change, and exposes loading, error and reload. Feedback displays a status message and Retry button. Empty results have a separate message instead of being treated as an error.
+[] My verification steps are to slow a request, return an empty result, stop the practice API or abort a request, and restore the API before pressing Retry.
+[Heading2] Screenshot 3 � Loading and empty states
+<TABLE 3: 1x1>
+  | [[SCREENSHOT_03]]
+[Heading2] Screenshot 4 � API error and Retry
+<TABLE 4: 1x1>
+  | [[SCREENSHOT_04]]
+[Heading1] 6. AI-assisted TaskCard and filter bar
+[] My agent prompt: Generate a responsive TaskCard and status filter bar for the existing React practice screen. Preserve the API contract, use semantic HTML, explicit labels, stable keys and keyboard-accessible controls. Keep components small and reuse the existing API hook. Compare two layouts and explain the trade-offs before editing.
+[] My review includes checking the layout in the native browser, using Select Element for a focused layout change, and comparing parallel agent outputs. I prefer the layout that wraps on narrow screens and keeps the task title readable.
+[Heading2] Review and improvement checklist
+[] 1. Associate each filter and form field with a visible label. This makes the controls identifiable to assistive technology.2. Provide a visible focus outline and native buttons so keyboard users can operate the UI.3. Use a wrapping card layout and shared Feedback component to reduce overflow and duplicated state-display logic.4. Keep TaskCard small, use stable keys and review memoization with actual render profiling.
+[] My local review record: [record actual Cursor/Claude review actions, layout issue fixed, comparison and measured render observations].
+[Heading2] Screenshot 5 � TaskCard and filter bar review
+<TABLE 5: 1x1>
+  | [[SCREENSHOT_05]]
+[Heading1] 7. Ticket frontend lab
+[] I organized the frontend into screen components, reusable components, hooks and the typed API layer. My Cursor rules file enforces this folder structure and the accessibility requirements. The backend is the Day 10 FastAPI application with CORS added.
+[] My ticket list uses GET /tickets with status, priority, offset and limit query parameters. I reset pagination whenever a filter changes. I display the matching count and allow the user to open a ticket detail screen.
+[Heading2] Screenshot 6 � Ticket list with filters
+<TABLE 6: 1x1>
+  | [[SCREENSHOT_06]]
+[Heading2] Ticket creation form
+[] My form collects title, description, priority and requester. I validate trimmed required values and enforce the API field length limits. The requester is loaded from GET /users. POST /tickets creates the record; I navigate to the returned ticket ID after success. I keep server-side validation active because browser checks can be bypassed.
+[Heading2] Screenshot 7 � Ticket creation and validation
+<TABLE 7: 1x1>
+  | [[SCREENSHOT_07]]
+[Heading1] 8. Ticket details and comments
+[] I load ticket details and comments through GET /tickets/{id} and GET /tickets/{id}/comments. The status selector sends PATCH /tickets/{id}; the comment form sends POST /tickets/{id}/comments with the selected user ID and comment body. I reload the affected resource after the request and display feedback.
+[Heading2] Screenshot 8 � Updated ticket status and added comment
+<TABLE 8: 1x1>
+  | [[SCREENSHOT_08]]
+[Heading1] 9. Accessibility and maintainability
+[] My accessibility checks include keyboard navigation, visible focus, semantic headings, labels, status messages and button names. I run Lighthouse against the actual frontend and inspect any failures. My target is at least 90 for accessibility.
+[] Lighthouse accessibility score: [record actual score and report path].
+[Heading2] Screenshot 9 � Lighthouse accessibility report
+<TABLE 9: 1x1>
+  | [[SCREENSHOT_09]]
+[Heading1] 10. Build and automated verification
+[] My browser tests cover the counter and task creation, ticket filtering, required-field validation, ticket creation, status changes, comments, loading, empty results, API failure and retry. I run the production build to catch TypeScript errors and Playwright against the live local API.
+[] Backend regression run: 30 tests passed in the preparation environment. Local frontend build and Playwright results: [record actual output].
+[Heading2] Screenshot 10 � Production build and browser test results
+<TABLE 10: 1x1>
+  | [[SCREENSHOT_10]]
+[Heading1] 11. Knowledge check
+[Heading2] Q1. Why validate a form on the client and server?
+[] I validate on the client for immediate feedback and on the server for security and data integrity. Client validation can be bypassed.
+[Heading2] Q2. What would I do with a 600-line AI-generated component?
+[] I split it into smaller components and hooks with single responsibilities and verify behavior after refactoring.
+[Heading2] Q3. Where should API base URLs live?
+[] I keep them in environment configuration such as VITE_API_BASE_URL, not hardcoded in components.
+[Heading2] Q4. Name one accessibility check for buttons.
+[] I check that each button has an accessible name, works with the keyboard and shows visible focus.
+[Heading1] 12. Deliverables and review
+[] My submission includes the frontend source, component rules, API integration, screenshot evidence and Lighthouse report. My reviewer evaluates feature completeness, API integration and error handling, form validation, accessibility and code organization. The required lab average is at least 3.5/5 with no criterion below 3; the quiz requires at least 80%. If the quiz is below 80%, I review the linked videos and retake it once within two days.
+[] My final review: [record actual lab verification, repository link, Lighthouse report and any remaining actions].
+[] My main learning from this module is how React state and typed API calls work together to deliver a usable frontend. I also understand why reviewing generated UI for accessibility and maintainability is as important as making the features work.
+[] Curriculum reference: Seanergy AI Generalist 4-Week Training Curriculum, 01 FullStack, FS03, Day 11.

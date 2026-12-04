@@ -1,0 +1,5 @@
+---
+description: Shared repository conventions
+alwaysApply: true
+---
+Read AGENTS.md and specs/001-sla before modifying the feature. Keep secrets out of evidence and Git. Trace changes to requirements and test them.

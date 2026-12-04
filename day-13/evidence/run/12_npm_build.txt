@@ -1,0 +1,15 @@
+﻿PS> npm.cmd run build
+
+> day-13-ticket-ui@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 37 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.38 kB │ gzip:  0.28 kB
+dist/assets/index-C_x-sBfN.css    2.00 kB │ gzip:  0.89 kB
+dist/assets/index-BPtwjGD-.js   236.20 kB │ gzip: 73.15 kB
+✓ built in 2.04s
+exit=0

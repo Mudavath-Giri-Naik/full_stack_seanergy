@@ -1,0 +1,12 @@
+
+up to date, audited 226 packages in 7s
+
+21 packages are looking for funding
+  run `npm fund` for details
+
+30 vulnerabilities (20 moderate, 10 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.

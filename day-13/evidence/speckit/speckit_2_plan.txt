@@ -1,0 +1,30 @@
+﻿PS> claude -p "/speckit-plan Feature 001-sla (specs/001-sla/spec.md). Policy confirmed by the developer: deadline = created_at + 24/48/72 calendar hours for high/medium/low, UTC, weekends counted, no holidays. Stack: FastAPI + SQLAlchemy 2 + Alembic + SQLite in fs-api (API in day10/api.py, auth in day12/security.py), React 19 + Vite + Playwright in frontend. Put new SLA logic in fs-api/day13/sla.py. Do not add external services." --permission-mode acceptEdits --allowedTools "Read Glob Grep Write Edit PowerShell Bash(git:*) Bash(ls:*) Bash(cat:*) Bash(powershell:*) Bash(pwsh:*) Bash(python:*)"
+--- session start 2026-12-03T10:57:15Z
+I've written the plan for feature 001-sla on branch `001-sla`. It's documents only: no code has been written or run yet. There are no open clarifications, and the plan passes all five principles of your constitution both before and after design.
+
+**Files written** (all in `specs/001-sla/`):
+- `plan.md`: technical context, the constitution check, the file layout and the implementation order
+- `research.md`: ten design decisions, each with its reasoning and the alternatives considered
+- `data-model.md`: the new ticket field, the deadline and overdue rules, the summary counts and the migration
+- `contracts/tickets-sla-api.md`: the API changes and the new `GET /tickets/summary` endpoint
+- `contracts/ui.md`: what the list and detail views show, the 30-second refresh, and selectors for the browser test
+- `quickstart.md`: how to check it works, covering migration, unit/API tests and the live Playwright workflow
+
+**Main design choices:**
+- **Only the creation time is stored.** A new `tickets.created_at` column (UTC, set only by the server) is the only new stored value. Existing tickets get the migration time. The deadline and the overdue flag are calculated on every read in `fs-api/day13/sla.py`. That way a priority change always recalculates from the original creation time, and a reopened ticket is checked against its original deadline.
+- **Tests control the clock.** The current time comes in as a FastAPI dependency (`get_now`), which tests replace with a fixed time. No new libraries are needed.
+- **Counts come from one database query.** `GET /tickets/summary` returns total, active, overdue and resolved/closed counts, scoped by role. It ignores the list's filters and pagination. This route must be declared before `/tickets/{id}`, or that route catches it.
+- **The browser only displays.** It shows the server's deadline as text like `Deadline: 2026-12-04 09:00 UTC`, plus an `Overdue` or `On time` label, and does no date maths itself.
+
+**Decisions you should check:**
+- **Unknown request fields will be rejected.** To meet "do not accept client-owned fields", ticket create and edit requests will return 422 for *any* unknown field, not just `created_at`, `deadline` or `overdue`. The current frontend and the Day 12 tests send only known fields.
+- **There's a new seed script for the browser test.** The live test needs an overdue ticket, and clients can't backdate one. `fs-api/day13/seed_sla.py` inserts one ticket per employee created 73 hours ago, on the server side.
+
+**Other things to know:**
+- The setup script failed at first because `.specify/feature.json` doesn't exist. It worked once I set `SPECIFY_FEATURE_DIRECTORY` to `specs/001-sla`.
+- There is no `.specify/extensions.yml`, so no hooks ran before or after planning.
+- Your README says the frontend runs on port 5173, but the code uses 5174. The plan follows the code and leaves the README alone.
+
+Next step is `/speckit-tasks`.
+exit=0
+--- session end 2026-12-03T10:59:48Z

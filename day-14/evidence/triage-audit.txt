@@ -1,0 +1,5 @@
+{"event": "suggestion", "id": "c30c5b010835418a930b5f71aa93bf2b", "actor": 3, "provider": "disabled", "attempts": 1, "valid": false}
+{"event": "decision", "id": "c30c5b010835418a930b5f71aa93bf2b", "actor": 3, "action": "accept", "category": "network", "priority": "high"}
+{"event": "suggestion", "id": "46e3920e66814e50bab6401aa206c6b0", "actor": 3, "provider": "disabled", "attempts": 1, "valid": false}
+{"event": "decision", "id": "46e3920e66814e50bab6401aa206c6b0", "actor": 3, "action": "edit", "category": "network", "priority": "medium"}
+Audit fields verified against a metadata-only allowlist.

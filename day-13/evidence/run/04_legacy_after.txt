@@ -1,0 +1,13 @@
+$ DATABASE_URL=sqlite:///day12_copy_for_migration.db python -m alembic upgrade head   (copy of Day 12 DB; original untouched)
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade day12_auth -> day13_sla, Track SLA start in UTC; legacy rows begin at migration time.
+exit=0
+--- AFTER upgrade
+alembic_version: [('day13_sla',)]
+tickets columns: [('id', 'INTEGER', 'NOT NULL'), ('title', 'VARCHAR(120)', 'NOT NULL'), ('description', 'VARCHAR(2000)', 'NOT NULL'), ('status', 'VARCHAR(20)', 'NOT NULL'), ('priority', 'VARCHAR(10)', 'NOT NULL'), ('user_id', 'INTEGER', 'NOT NULL'), ('created_at', 'DATETIME', 'NOT NULL')]
+ticket count: 2 | comment count: 2
+  ticket (1, 'high', 'open', '2026-12-03 10:44:39.799868')
+  ticket (2, 'high', 'resolved', '2026-12-03 10:44:39.799868')
+comments per ticket: [(1, 2)]
+foreign_key_check: []

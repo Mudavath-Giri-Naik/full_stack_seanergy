@@ -1,0 +1,88 @@
+diff --git a/fs-api/day13/sla.py b/fs-api/day13/sla.py
+new file mode 100644
+index 0000000..b48e2b6
+--- /dev/null
++++ b/fs-api/day13/sla.py
+@@ -0,0 +1,27 @@
++"""SLA policy and clock for ticket SLA tracking (spec 001-sla).
++
++All times are aware UTC datetimes. Endpoints receive the current time through the
++``get_now`` FastAPI dependency so tests can override it with a fixed clock
++(research.md R3).
++
++Import rules: this module must not import ``day10.api``, and must import
++``day10.db.Ticket`` only inside the functions that need it, because
++``day10/db.py`` imports ``utc_now`` from here (a top-level import would be circular).
++"""
++from datetime import datetime, timezone
++
++# Calendar hours per priority: UTC, weekends counted, no holidays (data-model.md "SLA policy").
++SLA_HOURS: dict[str, int] = {'high': 24, 'medium': 48, 'low': 72}
++
++# Only these statuses can be overdue. Resolved and closed tickets never are.
++ACTIVE_STATUSES: frozenset[str] = frozenset({'open', 'in_progress'})
++
++
++def utc_now() -> datetime:
++    """Return the current time as an aware UTC datetime."""
++    return datetime.now(timezone.utc)
++
++
++def get_now() -> datetime:
++    """FastAPI dependency that supplies the current UTC time. Tests override it."""
++    return utc_now()
+diff --git a/fs-api/tests/test_day13_sla.py b/fs-api/tests/test_day13_sla.py
+new file mode 100644
+index 0000000..7523435
+--- /dev/null
++++ b/fs-api/tests/test_day13_sla.py
+@@ -0,0 +1,36 @@
++"""Unit tests for day13.sla (T006: SLA policy constants and the UTC clock).
++
++Per Constitution Principle III these tests do not depend on the real wall-clock value.
++"""
++from datetime import datetime, timedelta, timezone
++
++from day13 import sla
++
++
++def test_sla_hours_policy():
++    assert sla.SLA_HOURS == {'high': 24, 'medium': 48, 'low': 72}
++
++
++def test_active_statuses():
++    assert set(sla.ACTIVE_STATUSES) == {'open', 'in_progress'}
++    assert 'resolved' not in sla.ACTIVE_STATUSES
++    assert 'closed' not in sla.ACTIVE_STATUSES
++
++
++def test_utc_now_is_aware_utc():
++    now = sla.utc_now()
++    assert now.tzinfo is timezone.utc
++    assert now.utcoffset() == timedelta(0)
++
++
++def test_get_now_delegates_to_utc_now(monkeypatch):
++    fixed = datetime(2026, 1, 2, 3, 4, 5, 6, tzinfo=timezone.utc)
++    monkeypatch.setattr(sla, 'utc_now', lambda: fixed)
++    assert sla.get_now() == fixed
++    assert sla.get_now().tzinfo is timezone.utc
++
++
++def test_sla_module_has_no_top_level_day10_imports():
++    # day10/db.py will import utc_now from here, so a top-level day10 import would be circular.
++    assert not any(name.startswith('day10') for name in vars(sla))
++    assert 'Ticket' not in vars(sla)
+diff --git a/specs/001-sla/tasks.md b/specs/001-sla/tasks.md
+index 4c3704b..b025f6b 100644
+--- a/specs/001-sla/tasks.md
++++ b/specs/001-sla/tasks.md
+@@ -45,7 +45,7 @@ description: "Task list for SLA tracking (001-sla)"
+ 
+ ### Implementation for Foundational
+ 
+-- [ ] T006 [FR1] [FR5] Create `fs-api/day13/sla.py` with `SLA_HOURS = {'high':24,'medium':48,'low':72}`, `ACTIVE_STATUSES = {'open','in_progress'}`, `utc_now() -> datetime` (aware UTC) and FastAPI dependency `get_now() -> datetime` returning `utc_now()` (data-model.md "SLA policy"; research.md R3). Import nothing from `day10.api`, and import `day10.db.Ticket` only inside the functions that need it (T022, T023), because `day10/db.py` imports `utc_now` from this module (T007) and a top-level import would be circular
++- [X] T006 [FR1] [FR5] Create `fs-api/day13/sla.py` with `SLA_HOURS = {'high':24,'medium':48,'low':72}`, `ACTIVE_STATUSES = {'open','in_progress'}`, `utc_now() -> datetime` (aware UTC) and FastAPI dependency `get_now() -> datetime` returning `utc_now()` (data-model.md "SLA policy"; research.md R3). Import nothing from `day10.api`, and import `day10.db.Ticket` only inside the functions that need it (T022, T023), because `day10/db.py` imports `utc_now` from this module (T007) and a top-level import would be circular
+ - [ ] T007 [FR5] In `fs-api/day10/db.py`, add a `UTCDateTime` SQLAlchemy `TypeDecorator` (stores naive UTC, rejects naive input on write, returns `tzinfo=timezone.utc` on read; research.md R2) and add `Ticket.created_at` per data-model.md `Ticket.created_at` (default `utc_now` imported from `day13.sla`). Depends on T006
+ - [ ] T008 [FR5] Create Alembic revision `fs-api/migrations/versions/day13_sla.py` (`revision='day13_sla'`, `down_revision='day12_auth'`) implementing data-model.md "Migration day13_sla" steps 1–4 with `batch_alter_table('tickets')` and a single `migration_time = datetime.now(timezone.utc)` captured once per upgrade (research.md R5). Do not edit existing revisions. Depends on T007
+ - [ ] T009 [FR5] In `fs-api/day10/api.py`, set `model_config = ConfigDict(extra='forbid')` on `TicketIn` and `TicketPatch`, and give `TicketOut` its own `model_config = ConfigDict(from_attributes=True)` so output is unaffected (data-model.md V1 for `Ticket.created_at`, `Ticket.deadline`, `Ticket.overdue`; research.md R6). Because `TicketOut` currently subclasses `TicketIn`, either redeclare it as its own `BaseModel` with the same fields or override `model_config` so `extra='forbid'` does not apply to output

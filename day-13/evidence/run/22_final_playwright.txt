@@ -1,0 +1,17 @@
+﻿PS> python ..\scripts\local_env.py npm.cmd test
+
+> day-13-ticket-ui@1.0.0 test
+> playwright test --reporter=list
+
+
+Running 4 tests using 1 worker
+
+(node:1576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests\auth.spec.ts:13:1 › invalid credentials are rejected; employee sees only own tickets (6.1s)
+  ✓  2 tests\auth.spec.ts:26:1 › agent can see both employee tickets and change status (1.8s)
+  ✓  3 tests\sla.spec.ts:2:1 › SLA dashboard, overdue detail and resolving a ticket (3.2s)
+  ✓  4 tests\sla.spec.ts:12:1 › SLA dashboard 30-second refresh keeps counts visible (no blank flicker) (2.5s)
+
+  4 passed (18.6s)
+exit=0

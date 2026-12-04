@@ -1,0 +1,11 @@
+# Day 13 repository context
+- FastAPI API: fs-api/day10/api.py; persistence: day10/db.py; Alembic in fs-api/migrations.
+- Authentication: fs-api/day12/security.py; Current dependency validates JWT; owner/agent enforce permission; API scopes lists.
+- SLA policy: fs-api/day13/sla.py; response fields and summary in day10/api.py.
+- React entry: frontend/src/main.tsx; components in src/components; API client in src/lib/api.ts; hooks in src/hooks.
+- Constitution: .specify/memory/constitution.md; feature spec, plan and tasks in specs/001-sla/.
+- Run commands from README.md; use scripts/local_env.py for private local credentials.
+- Backend tests: python -m pytest -q from fs-api. Frontend: npm run build and npm test from frontend with environment.
+- Preserve role checks, UTC deadlines, calendar-hour rules, existing API contracts and migration history.
+- Do not log tokens, credentials or password hashes. No real employee data in training fixtures.
+- Review small diffs; map each task to FR IDs; record actual evidence and limitations.

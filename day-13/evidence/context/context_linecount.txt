@@ -1,0 +1,6 @@
+$ wc -l AGENTS.md CLAUDE.md
+  39 AGENTS.md
+  39 CLAUDE.md
+  78 total
+$ cmp AGENTS.md CLAUDE.md && echo synchronized
+synchronized

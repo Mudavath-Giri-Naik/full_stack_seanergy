@@ -1,0 +1,12 @@
+If your VPN connection fails, perform these checks in order:
+
+1.  **Internet Connection:** Verify you have a stable internet connection by visiting a public website.
+2.  **Credentials:** Ensure your username and password are correct. Check if your account or password has expired.
+3.  **MFA/2FA:** Check your mobile device for Multi-Factor Authentication prompts or ensure your security token hasn't timed out.
+4.  **Server Address:** Confirm the VPN gateway address is typed correctly and that you are selecting the correct region/profile.
+5.  **Restart Software:** Close the VPN client completely and restart it. If that fails, restart your computer.
+6.  **Network Environment:** If on public Wi-Fi (like a hotel or cafe), ensure you have accepted the "Terms of Service" on their login page. Some public networks block VPN protocols.
+7.  **Home Router:** If working from home, try restarting your router or switching from Wi-Fi to an Ethernet cable.
+
+**Security Note:** Never share your VPN credentials with anyone, including IT support. If these steps fail, contact your company's IT helpdesk.
+[gemini gemini-3-flash-preview] chunks=11 first_chunk_ms=13734 total_ms=15172

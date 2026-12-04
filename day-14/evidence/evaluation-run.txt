@@ -1,0 +1,31 @@
+{'id': 1, 'expected_category': 'access', 'predicted_category': 'access', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 96, 'output_tokens': 57, 'latency_ms': 20547.0}
+{'id': 2, 'expected_category': 'access', 'predicted_category': 'access', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 94, 'output_tokens': 66, 'latency_ms': 13609.0}
+{'id': 3, 'expected_category': 'access', 'predicted_category': 'access', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 94, 'output_tokens': 45, 'latency_ms': 17391.0}
+{'id': 4, 'expected_category': 'access', 'predicted_category': 'access', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 2, 'valid': True, 'input_tokens': 96, 'output_tokens': 54, 'latency_ms': 44860.0}
+{'id': 5, 'expected_category': 'network', 'predicted_category': 'network', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 95, 'output_tokens': 50, 'latency_ms': 20062.0}
+{'id': 6, 'expected_category': 'network', 'predicted_category': 'network', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 96, 'output_tokens': 50, 'latency_ms': 14531.0}
+{'id': 7, 'expected_category': 'network', 'predicted_category': 'network', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 95, 'output_tokens': 48, 'latency_ms': 16516.0}
+{'id': 8, 'expected_category': 'network', 'predicted_category': '', 'correct': False, 'mode': 'manual', 'provider': 'gemini', 'attempts': 2, 'valid': False, 'input_tokens': 0, 'output_tokens': 0, 'latency_ms': 58187.0}
+{'id': 9, 'expected_category': 'hardware', 'predicted_category': 'hardware', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 94, 'output_tokens': 51, 'latency_ms': 16484.0}
+{'id': 10, 'expected_category': 'hardware', 'predicted_category': 'hardware', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 94, 'output_tokens': 55, 'latency_ms': 18782.0}
+{'id': 11, 'expected_category': 'hardware', 'predicted_category': 'hardware', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 93, 'output_tokens': 51, 'latency_ms': 14672.0}
+{'id': 12, 'expected_category': 'hardware', 'predicted_category': 'hardware', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 95, 'output_tokens': 49, 'latency_ms': 15531.0}
+{'id': 13, 'expected_category': 'software', 'predicted_category': 'software', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 97, 'output_tokens': 49, 'latency_ms': 18578.0}
+{'id': 14, 'expected_category': 'software', 'predicted_category': '', 'correct': False, 'mode': 'manual', 'provider': 'gemini', 'attempts': 2, 'valid': False, 'input_tokens': 0, 'output_tokens': 0, 'latency_ms': 2016.0}
+{'id': 15, 'expected_category': 'software', 'predicted_category': '', 'correct': False, 'mode': 'manual', 'provider': 'gemini', 'attempts': 2, 'valid': False, 'input_tokens': 0, 'output_tokens': 0, 'latency_ms': 2250.0}
+{'id': 16, 'expected_category': 'software', 'predicted_category': 'software', 'correct': True, 'mode': 'suggestion', 'provider': 'gemini', 'attempts': 1, 'valid': True, 'input_tokens': 95, 'output_tokens': 43, 'latency_ms': 11016.0}
+{'id': 17, 'expected_category': 'other', 'predicted_category': '', 'correct': False, 'mode': 'manual', 'provider': 'gemini', 'attempts': 2, 'valid': False, 'input_tokens': 0, 'output_tokens': 0, 'latency_ms': 3031.0}
+{'id': 18, 'expected_category': 'other', 'predicted_category': '', 'correct': False, 'mode': 'manual', 'provider': 'gemini', 'attempts': 2, 'valid': False, 'input_tokens': 0, 'output_tokens': 0, 'latency_ms': 2078.0}
+{'id': 19, 'expected_category': 'other', 'predicted_category': '', 'correct': False, 'mode': 'manual', 'provider': 'gemini', 'attempts': 2, 'valid': False, 'input_tokens': 0, 'output_tokens': 0, 'latency_ms': 2016.0}
+{'id': 20, 'expected_category': 'other', 'predicted_category': '', 'correct': False, 'mode': 'manual', 'provider': 'gemini', 'attempts': 2, 'valid': False, 'input_tokens': 0, 'output_tokens': 0, 'latency_ms': 2219.0}
+{
+  "cases": 20,
+  "category_accuracy_pct": 65.0,
+  "valid_pct": 65.0,
+  "mean_latency_ms": 15718.8,
+  "known_input_tokens": 1234,
+  "known_output_tokens": 668,
+  "manual_fallbacks": 7,
+  "meets_accuracy_and_validity_targets": false
+}
+exit 0

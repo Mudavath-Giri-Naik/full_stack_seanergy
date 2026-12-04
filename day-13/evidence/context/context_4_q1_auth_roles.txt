@@ -1,0 +1,47 @@
+﻿PS> claude -p "Where is auth handled and role enforced? Cite file paths." --allowedTools "Read Glob Grep"   (cwd: isolated copy WITH trimmed AGENTS.md/CLAUDE.md, 2026-12-03T10:58:42Z)
+Authentication and role checks both live in one module, `fs-api/day12/security.py`. The routes in `fs-api/day10/api.py` call it (imported at line 13).
+
+## Authentication
+
+**`fs-api/day12/security.py`**
+- **Passwords:** hashed with Argon2 in `hash_password` and checked in `verify` (lines 20–27).
+- **Signing secret:** `secret()` reads `JWT_SECRET` and fails if it's shorter than 32 characters (lines 14–18).
+- **Tokens:** `issue()` creates an HS256 JWT that lasts 30 minutes. It includes the user ID (`sub`), issue and expiry times, issuer `employee-support` and audience `ticket-api` (line 31).
+- **Reading the token:** `OAuth2PasswordBearer(tokenUrl='token')` takes it from the `Authorization: Bearer` header (line 13).
+- **`current_user`** (lines 33–40): decodes the JWT, requires all five claims, and looks up the user. It also rejects users who have no `password_hash`. Any failure returns a 401 with `WWW-Authenticate: Bearer`.
+- **`Current`** (line 42): a shortcut type that puts `current_user` in front of a route.
+
+**`fs-api/day10/api.py`**
+- `POST /register` (line 112): creates a user and always sets `role='employee'`, so anyone signing up can't make themselves an agent.
+- `POST /token` (lines 115–120): the login endpoint. It takes a username and password as form fields and returns the JWT.
+- `GET /me` (line 121): returns the logged-in user.
+- Every other route takes a `user:Current` parameter, so all of them require a login.
+
+**Storage:** the `role` (default `"employee"`) and `password_hash` columns are defined in `fs-api/day10/db.py:19-20` and added by `fs-api/migrations/versions/day12_auth.py`.
+
+## Role enforcement
+
+There are two roles, `employee` and `agent`. Two helpers in `fs-api/day12/security.py` enforce them:
+- **`owner(user, owner_id)`** (lines 43–45): returns a 403 unless the user is an agent or owns the record.
+- **`agent(user)`** (lines 47–48): returns a 403 unless the user is an agent.
+
+Where `fs-api/day10/api.py` uses them:
+
+| Check | Location |
+|---|---|
+| Ownership check on single task/ticket lookups (`owned_task`, `owned_ticket`) | lines 125, 128 → used by get/put/patch/delete on `/tasks/{id}` and `/tickets/{id}` |
+| `POST /users` is agent-only | line 154 |
+| `POST /tickets`: an employee can only create tickets for themselves | line 157 |
+| `PATCH /tickets/{id}`: only an agent can change `status` | line 179 |
+| Comment author must be the logged-in user (no posting as someone else) | line 186 |
+| Employees only see their own items in lists: tasks, users, tickets and the SLA summary | lines 133, 150, 161, 169 |
+
+## Frontend (client side only)
+
+- `frontend/src/lib/api.ts:13-16`: keeps the token in memory and adds the `Authorization: Bearer` header to each request.
+- `frontend/src/main.tsx:4-5`: the login form posts to `/token`, then loads `/me`. Logging out clears the token.
+
+The frontend reads `user.role` (typed at `api.ts:4`) only to decide what to show. All actual enforcement happens on the server.
+
+**Tests:** `fs-api/tests/test_day12.py` and `frontend/tests/auth.spec.ts`.
+exit=0

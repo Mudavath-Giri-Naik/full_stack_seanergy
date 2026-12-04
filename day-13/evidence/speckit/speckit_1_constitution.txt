@@ -1,0 +1,28 @@
+﻿PS> claude -p "/speckit-constitution Review the existing .specify/memory/constitution.md for this FastAPI + React employee-support app. Keep its five principles (spec first; preserve FastAPI/React/SQLite migrations and Day 12 authorization; UTC timestamps with deterministic clocks and server-owned SLA calculation; no secrets and role isolation; unit/API/browser tests before review). Ratify it in the Spec Kit format without adding new principles." --permission-mode acceptEdits --allowedTools "Read Glob Grep Write Edit PowerShell Bash(git:*) Bash(ls:*) Bash(cat:*) Bash(powershell:*) Bash(pwsh:*) Bash(python:*)"
+--- session start 2026-12-03T10:56:34Z
+I've rewritten `.specify/memory/constitution.md` in the Spec Kit format and ratified it as **version 1.0.0**. It still has exactly the same five principles as your original list.
+
+**Version 1.0.0:** this is the first formally versioned document; before this it was an unversioned 5-item list. The ratification date is 2026-12-03, the date of commit `d7d85d4`, where the constitution was first added. The last-amended date is also 2026-12-03.
+
+**What changed:**
+- **Principles I–V:** each one now has a short title, rules written as "MUST" statements, and a one-line reason. The meaning of each is unchanged:
+  1. **Specification First**
+  2. **Preserve the Established Stack and Authorization** (FastAPI, React, SQLite migrations, Day 12 authorization)
+  3. **UTC Time, Deterministic Clocks, Server-Owned SLA**
+  4. **No Secrets, Validated Input, Role Isolation**
+  5. **Tests Pass Before Review, Focused Diffs** (unit, API and browser tests)
+- **Template sections:** the template needs three more sections, so I filled them only with rules your five principles already contain, each pointing back to its principle:
+  - **Technology & Security Constraints**
+  - **Development Workflow & Quality Gates** (specify → implement → verify → review)
+  - **Governance** (how to amend, how versions go up, and that reviews must check all five principles)
+- **Project name:** I set it to "Employee Support App" based on your description. Change it if the project has a different name.
+- **Change report:** there's a short HTML comment at the top of the file listing these changes. It's meant for review only, so delete it before you commit.
+
+No placeholders or TODOs are left. There is no `.specify/extensions.yml`, so there were no extension hooks to run.
+
+**Suggested commit message:**
+```
+docs: ratify constitution v1.0.0 (Spec Kit format, five principles unchanged)
+```
+exit=0
+--- session end 2026-12-03T10:57:14Z

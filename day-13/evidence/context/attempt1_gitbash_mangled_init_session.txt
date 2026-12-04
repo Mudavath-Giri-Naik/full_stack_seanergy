@@ -1,0 +1,22 @@
+$ claude -p "/init" --permission-mode acceptEdits --allowedTools "Read Glob Grep Write Edit"
+I created `CLAUDE.md` at the repo root. I didn't commit it.
+
+What it covers:
+
+- **Commands:** setup, migrations, seeding, running the backend on port 8013, the frontend dev server and build, and how to run a single pytest or Playwright test. Anything that needs secrets or the database has to go through `scripts/local_env.py`, which also sets up the Day 13 database.
+- **Architecture:**
+  - The live API is still `day10.api:app`, but it uses the Day 12 login and role checks and the Day 13 SLA rules.
+  - SLA status is calculated in two separate places, per ticket and in the summary query, and they have to stay in sync.
+  - All errors share one JSON format.
+  - The Day 13 tests reuse a shared test setup from `test_day12.py`.
+  - The frontend has no router, keeps the login token only in memory, and its types are kept in step with the backend by hand.
+- **Pitfalls:**
+  - `.env.example` still points at Day 12's port 8012 instead of 8013.
+  - The Day 12 database must never be reset.
+  - The end-to-end tests change ticket status, so they need a freshly seeded database.
+  - `.local-training.json` holds the passwords and must stay private.
+
+Two things to know:
+- The README points to `CLAUDE_PROMPT.md`, but that file isn't in the repo. `CLAUDE.md` says to read it if it exists locally.
+- Your message showed up as `C:/Program Files/Git/init`. That's Git Bash turning `/init` into a Windows path. Typing `//init`, or using PowerShell, avoids it.
+exit=0

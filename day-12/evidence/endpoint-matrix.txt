@@ -1,0 +1,23 @@
+Endpoint                           No token  Emp own Emp other  Agent
+GET /me                                 401      200       200    200
+GET /tasks                              401      200       200    200
+POST /tasks                             401      201       201    201
+GET /tasks/{id}                         401      200       403    200
+PUT /tasks/{id}                         401      200       403    200
+PATCH /tasks/{id}                       401      200       403    200
+DELETE /tasks/{id}                      401      204       403    204
+GET /users                              401      200       200    200
+POST /users                             401      403       403    201
+GET /tickets                            401      200       200    200
+POST /tickets                           401      201       403    201
+GET /tickets/{id}                       401      200       403    200
+PATCH /tickets/{id} (title)             401      200       403    200
+PATCH /tickets/{id} (status)            401      403       403    200
+DELETE /tickets/{id}                    401      204       403    204
+GET /tickets/{id}/comments              401      200       403    200
+POST comment (own user_id)              401      201       403    201
+POST comment (spoofed author)           401      403       403    403
+
+Public: POST /register (role:"agent" in body) -> employee
+Public: POST /token wrong password -> 401
+Public: POST /token SQLi-style username -> 401

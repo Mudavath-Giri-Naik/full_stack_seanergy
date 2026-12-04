@@ -1,0 +1,38 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font:14px Consolas,'Courier New',monospace;color:#111;width:var(--w,1000px)}
+h1{font:600 20px Segoe UI,Arial;margin:0;padding:14px 20px;background:#1a2b44;color:#fff}
+.meta{font:12px Segoe UI,Arial;color:#333;background:#eef2f7;padding:6px 20px;border-bottom:1px solid #c5ccd6}
+.grid{display:grid}.cell{padding:10px 20px;border-bottom:1px solid #ddd;border-right:1px solid #ddd;min-width:0}
+.cell h2{font:600 15px Segoe UI,Arial;margin:0 0 6px;color:#0b3d6b;white-space:pre-wrap}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;line-height:1.35}:root{--w:1000px}.grid{grid-template-columns:repeat(1,1fr)}</style><h1>Screenshot 7 - Endpoint authorization matrix and pytest result</h1><div class=meta>Rendered report of real captured output (not a terminal window). Captured 2026-12-01/02, Windows 11, Python 3.12.16. Sources: evidence/endpoint-matrix.txt (scripts/endpoint_matrix.py, observed codes, throwaway DB), evidence/backend-tests.txt (python -m pytest -v from fs-api).</div><div class=grid><div class='cell'><h2>Observed HTTP status per endpoint (emp own = #1 as user 1; emp other = #2 as user 1; agent = user 3)</h2><pre>Endpoint                           No token  Emp own Emp other  Agent
+GET /me                                 401      200       200    200
+GET /tasks                              401      200       200    200
+POST /tasks                             401      201       201    201
+GET /tasks/{id}                         401      200       403    200
+PUT /tasks/{id}                         401      200       403    200
+PATCH /tasks/{id}                       401      200       403    200
+DELETE /tasks/{id}                      401      204       403    204
+GET /users                              401      200       200    200
+POST /users                             401      403       403    201
+GET /tickets                            401      200       200    200
+POST /tickets                           401      201       403    201
+GET /tickets/{id}                       401      200       403    200
+PATCH /tickets/{id} (title)             401      200       403    200
+PATCH /tickets/{id} (status)            401      403       403    200
+DELETE /tickets/{id}                    401      204       403    204
+GET /tickets/{id}/comments              401      200       403    200
+POST comment (own user_id)              401      201       403    201
+POST comment (spoofed author)           401      403       403    403
+
+Public: POST /register (role:&quot;agent&quot; in body) -&gt; employee
+Public: POST /token wrong password -&gt; 401
+Public: POST /token SQLi-style username -&gt; 401</pre></div><div class='cell'><h2>pytest -v: 16 matrix cases + workflow, credentials and 6 extra negative tests + regression tests</h2><pre>16 x test_endpoint_matrix[...]  PASSED (401 / employee / agent each)
+tests/test_day12.py::test_owner_workflow  PASSED
+tests/test_day12.py::test_credentials_and_registration  PASSED
+tests/test_day12_extra.py::test_forged_and_malformed_tokens_rejected  PASSED
+tests/test_day12_extra.py::test_privilege_escalation_attempts_blocked  PASSED
+tests/test_day12_extra.py::test_list_scoping_and_filters  PASSED
+tests/test_day12_extra.py::test_legacy_rows_not_usable  PASSED
+tests/test_day12_extra.py::test_no_secret_fields_in_any_response  PASSED
+tests/test_day12_extra.py::test_missing_resources_return_404_for_agent_403_or_404_for_employee  PASSED
+
+35 passed, 1 warning in 16.32s</pre></div></div>

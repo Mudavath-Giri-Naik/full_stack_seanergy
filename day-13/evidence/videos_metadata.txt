@@ -1,0 +1,8 @@
+Video references: what I could retrieve automatically (2026-12-03)
+Method: watch pages + YouTube oEmbed (https://www.youtube.com/oembed?url=<watch-url>&format=json).
+The watch pages returned only title/footer; description, duration, chapters and transcripts were NOT retrievable.
+1. x4FNawUqzqE: "An Introduction to Spec Driven Development (SDD) with the GitHub SpecKit", John Capobianco
+2. DTw9X7MtU5s: "VS Code - Let it Cook - Introducing Spec Kit for Spec-Driven Development! - Episode 13", Visual Studio Code
+3. gw8otRr2zpw: "Ultimate Cursor AI IDE Rules Guide: All 5 Levels and .cursorrules (2025)", Kirill Markin
+4. C2GpeepcmYs: "Claude Code Crash Course For Developers", Traversy Media
+Playback: not confirmed by me yet. My personal notes will be added after I watch.

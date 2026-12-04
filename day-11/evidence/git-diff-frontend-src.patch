@@ -1,0 +1,81 @@
+﻿diff --git a/day-11/frontend/src/components/StatusPill.tsx b/day-11/frontend/src/components/StatusPill.tsx
+new file mode 100644
+index 0000000..0967220
+--- /dev/null
++++ b/day-11/frontend/src/components/StatusPill.tsx
+@@ -0,0 +1,4 @@
++﻿import type {ReactNode} from 'react';
++export function StatusPill({children,done=false}:{children:ReactNode;done?:boolean}){
++ return <span className={done?'pill pill-done':'pill'}>{done&&<span aria-hidden="true">{'\u2713 '}</span>}{children}</span>;
++}
+diff --git a/day-11/frontend/src/components/TaskCard.tsx b/day-11/frontend/src/components/TaskCard.tsx
+index e2f679c..412d533 100644
+--- a/day-11/frontend/src/components/TaskCard.tsx
++++ b/day-11/frontend/src/components/TaskCard.tsx
+@@ -1,2 +1,6 @@
+-import {memo} from 'react';import type {Task} from '../lib/api';
+-export const TaskCard=memo(function TaskCard({task}:{task:Task}){return <li className="task-card"><strong>{task.title}</strong><span className="pill">{task.completed?'Completed':'Pending'}</span></li>});
++﻿import {memo} from 'react';
++import type {Task} from '../lib/api';
++import {StatusPill} from './StatusPill';
++export const TaskCard=memo(function TaskCard({task}:{task:Task}){
++ return <li className="task-card"><span className="task-title">{task.title}</span><StatusPill done={task.completed}>{task.completed?'Completed':'Pending'}</StatusPill></li>;
++});
+diff --git a/day-11/frontend/src/components/TaskFilterBar.tsx b/day-11/frontend/src/components/TaskFilterBar.tsx
+new file mode 100644
+index 0000000..7f45747
+--- /dev/null
++++ b/day-11/frontend/src/components/TaskFilterBar.tsx
+@@ -0,0 +1,9 @@
++﻿export type TaskFilter='all'|'pending'|'completed';
++interface Props{filter:TaskFilter;onChange:(f:TaskFilter)=>void;shown:number;total:number}
++export function TaskFilterBar({filter,onChange,shown,total}:Props){
++ return <div className="filter-bar" role="group" aria-label="Task filters">
++  <div><label htmlFor="task-filter">Task status</label>
++  <select id="task-filter" value={filter} onChange={e=>onChange(e.target.value as TaskFilter)}><option value="all">All</option><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
++  <p role="status" className="filter-count">Showing {shown} of {total} tasks</p>
++ </div>;
++}
+diff --git a/day-11/frontend/src/components/TaskPractice.tsx b/day-11/frontend/src/components/TaskPractice.tsx
+index 422c578..2051a7b 100644
+--- a/day-11/frontend/src/components/TaskPractice.tsx
++++ b/day-11/frontend/src/components/TaskPractice.tsx
+@@ -1,4 +1,5 @@
+-import {useState,type FormEvent} from 'react';import {api,message,type Task} from '../lib/api';import {useResource} from '../hooks/useResource';import {TaskCard} from './TaskCard';import {Feedback} from './Feedback';
+-export function TaskPractice(){const [count,setCount]=useState(0);const [title,setTitle]=useState('');const [filter,setFilter]=useState('all');const [error,setError]=useState('');const [busy,setBusy]=useState(false);const tasks=useResource<Task[]>('/tasks');const visible=(tasks.data||[]).filter(t=>filter==='all'||t.completed===(filter==='completed'));
++﻿import {useState,type FormEvent} from 'react';import {api,message,type Task} from '../lib/api';import {useResource} from '../hooks/useResource';import {TaskCard} from './TaskCard';import {TaskFilterBar,type TaskFilter} from './TaskFilterBar';import {Feedback} from './Feedback';
++export function TaskPractice(){const [count,setCount]=useState(0);const [title,setTitle]=useState('');const [filter,setFilter]=useState<TaskFilter>('all');const [error,setError]=useState('');const [busy,setBusy]=useState(false);const tasks=useResource<Task[]>('/tasks');const visible=(tasks.data||[]).filter(t=>filter==='all'||t.completed===(filter==='completed'));
+  async function submit(e:FormEvent){e.preventDefault();if(!title.trim()){setError('Enter a task title.');return}setBusy(true);setError('');try{await api('/tasks',{method:'POST',body:JSON.stringify({title:title.trim(),completed:false})});setTitle('');tasks.reload()}catch(e){setError(message(e))}finally{setBusy(false)}}
+- return <section><h2>React and API practice</h2><div className="panel"><h3>State counter</h3><p>Count: <strong>{count}</strong></p><button onClick={()=>setCount(c=>c+1)}>Increment</button> <button onClick={()=>setCount(0)}>Reset</button></div><div className="panel"><h3>Tasks</h3><form onSubmit={submit}><label htmlFor="task-title">Task title</label><div className="inline"><input id="task-title" value={title} maxLength={120} required onChange={e=>setTitle(e.target.value)}/><button disabled={busy}>Add task</button></div></form>{error&&<p role="alert">{error}</p>}<label htmlFor="task-filter">Task status</label><select id="task-filter" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All</option><option value="pending">Pending</option><option value="completed">Completed</option></select><Feedback {...tasks} retry={tasks.reload}/>{!tasks.loading&&!tasks.error&&(visible.length?<ul className="cards">{visible.map(t=><TaskCard key={t.id} task={t}/>)}</ul>:<p role="status">No tasks found.</p>)}</div></section>}
++ return <section><h2>React and API practice</h2><div className="panel"><h3>State counter</h3><p>Count: <strong>{count}</strong></p><button onClick={()=>setCount(c=>c+1)}>Increment</button> <button onClick={()=>setCount(0)}>Reset</button></div><div className="panel"><h3>Tasks</h3><form onSubmit={submit}><label htmlFor="task-title">Task title</label><div className="inline"><input id="task-title" value={title} maxLength={120} required onChange={e=>setTitle(e.target.value)}/><button disabled={busy}>Add task</button></div></form>{error&&<p role="alert">{error}</p>}{!tasks.loading&&!tasks.error&&<TaskFilterBar filter={filter} onChange={setFilter} shown={visible.length} total={tasks.data?.length??0}/>}<Feedback {...tasks} retry={tasks.reload}/>{!tasks.loading&&!tasks.error&&(visible.length?<ul className="cards">{visible.map(t=><TaskCard key={t.id} task={t}/>)}</ul>:<p role="status">No tasks found.</p>)}</div></section>}
++
+diff --git a/day-11/frontend/src/components/TicketCard.tsx b/day-11/frontend/src/components/TicketCard.tsx
+new file mode 100644
+index 0000000..b335596
+--- /dev/null
++++ b/day-11/frontend/src/components/TicketCard.tsx
+@@ -0,0 +1,5 @@
++﻿import {label,type Ticket} from '../lib/api';
++import {StatusPill} from './StatusPill';
++export function TicketCard({ticket,onOpen}:{ticket:Ticket;onOpen:(id:number)=>void}){
++ return <li className="ticket"><div><button className="link" onClick={()=>onOpen(ticket.id)}>#{ticket.id} {ticket.title}</button><p>{ticket.description}</p></div><StatusPill>{label(ticket.status)}</StatusPill><StatusPill>{label(ticket.priority)}</StatusPill></li>;
++}
+diff --git a/day-11/frontend/src/components/TicketList.tsx b/day-11/frontend/src/components/TicketList.tsx
+index 8f4a20c..5952fea 100644
+--- a/day-11/frontend/src/components/TicketList.tsx
++++ b/day-11/frontend/src/components/TicketList.tsx
+@@ -1,3 +1,4 @@
+-import {useState} from 'react';import {label,priorities,statuses,type Page} from '../lib/api';import {useResource} from '../hooks/useResource';import {Feedback} from './Feedback';
++﻿import {useState} from 'react';import {label,priorities,statuses,type Page} from '../lib/api';import {useResource} from '../hooks/useResource';import {Feedback} from './Feedback';import {TicketCard} from './TicketCard';
+ export function TicketList({onOpen}:{onOpen:(id:number)=>void}){const [status,setStatus]=useState('');const [priority,setPriority]=useState('');const [offset,setOffset]=useState(0);const limit=5;const query=new URLSearchParams({offset:String(offset),limit:String(limit)});if(status)query.set('status',status);if(priority)query.set('priority',priority);const list=useResource<Page>(`/tickets?${query}`);
+- return <section><h2>Tickets</h2><div className="panel"><div className="filters"><div><label htmlFor="status-filter">Status</label><select id="status-filter" value={status} onChange={e=>{setStatus(e.target.value);setOffset(0)}}><option value="">All statuses</option>{statuses.map(s=><option key={s} value={s}>{label(s)}</option>)}</select></div><div><label htmlFor="priority-filter">Priority</label><select id="priority-filter" value={priority} onChange={e=>{setPriority(e.target.value);setOffset(0)}}><option value="">All priorities</option>{priorities.map(p=><option key={p} value={p}>{label(p)}</option>)}</select></div></div><Feedback {...list} retry={list.reload}/>{!list.loading&&!list.error&&list.data&&<>{list.data.items.length===0?<p role="status">No tickets found.</p>:<><p role="status">{list.data.total} matching tickets</p><ul className="cards">{list.data.items.map(t=><li key={t.id} className="ticket"><div><button className="link" onClick={()=>onOpen(t.id)}>#{t.id} {t.title}</button><p>{t.description}</p></div><span className="pill">{label(t.status)}</span><span className="pill">{label(t.priority)}</span></li>)}</ul></>}<div className="inline"><button disabled={offset===0} onClick={()=>setOffset(n=>Math.max(0,n-limit))}>Previous</button><span>Page {Math.floor(offset/limit)+1}</span><button disabled={offset+limit>=list.data.total} onClick={()=>setOffset(n=>n+limit)}>Next</button></div></>}</div></section>}
++ return <section><h2>Tickets</h2><div className="panel"><div className="filters"><div><label htmlFor="status-filter">Status</label><select id="status-filter" value={status} onChange={e=>{setStatus(e.target.value);setOffset(0)}}><option value="">All statuses</option>{statuses.map(s=><option key={s} value={s}>{label(s)}</option>)}</select></div><div><label htmlFor="priority-filter">Priority</label><select id="priority-filter" value={priority} onChange={e=>{setPriority(e.target.value);setOffset(0)}}><option value="">All priorities</option>{priorities.map(p=><option key={p} value={p}>{label(p)}</option>)}</select></div></div><Feedback {...list} retry={list.reload}/>{!list.loading&&!list.error&&list.data&&<>{list.data.items.length===0?<p role="status">No tickets found.</p>:<><p role="status">{list.data.total} matching tickets</p><ul className="cards">{list.data.items.map(t=><TicketCard key={t.id} ticket={t} onOpen={onOpen}/>)}</ul></>}<div className="inline"><button disabled={offset===0} onClick={()=>setOffset(n=>Math.max(0,n-limit))}>Previous</button><span>Page {Math.floor(offset/limit)+1}</span><button disabled={offset+limit>=list.data.total} onClick={()=>setOffset(n=>n+limit)}>Next</button></div></>}</div></section>}
++
+diff --git a/day-11/frontend/src/style.css b/day-11/frontend/src/style.css
+index 909bc2f..d9b96c6 100644
+--- a/day-11/frontend/src/style.css
++++ b/day-11/frontend/src/style.css
+@@ -1 +1,2 @@
+-*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#172538;font:16px/1.55 system-ui,sans-serif}header{background:#18314c;color:white;padding:24px max(24px,calc((100% - 1040px)/2));}h1,h2,h3,p{margin-top:0}h1{margin-bottom:0}nav,.inline,.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav button{background:#fff;color:#18314c}nav button[aria-pressed=true]{background:#c9e7ff}main{max-width:1040px;margin:28px auto;padding:0 24px}.panel{background:white;border:1px solid #c6d0db;border-radius:10px;padding:22px;margin-bottom:20px}label{display:block;font-weight:650;margin:10px 0 5px}input,select,textarea{font:inherit;padding:10px;border:1px solid #687b90;border-radius:5px;max-width:100%;width:100%;color:#172538;background:white}form button{margin-top:14px}button{font:inherit;font-weight:600;border:1px solid #264968;border-radius:5px;background:#214b70;color:white;padding:9px 16px;cursor:pointer}button:disabled{opacity:.65;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #a54b00;outline-offset:3px}.cards{padding:0;list-style:none}.cards li{border:1px solid #c6d0db;padding:15px;border-radius:6px;margin:10px 0;overflow-wrap:anywhere}.ticket,.task-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ticket>div,.task-card strong{flex:1;min-width:0}.ticket p{margin:4px 0}.pill{background:#e4edf4;color:#16324b;border-radius:20px;padding:4px 10px;font-size:14px}.link{background:none;color:#174a74;border:none;padding:0;text-align:left;text-decoration:underline}.filters>div{flex:1;min-width:180px}.error{background:#fff1ef;color:#8c2016;padding:12px;border:1px solid #b42e20}.skip{position:absolute;left:8px;top:-100px;background:white;color:#172538;padding:8px}.skip:focus{top:8px}.inline input{flex:1;min-width:150px}.inline button{margin:0}@media(max-width:540px){main{padding:0 12px}.panel{padding:14px}.ticket{align-items:flex-start}.ticket>div{flex-basis:100%}}
++﻿*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#172538;font:16px/1.55 system-ui,sans-serif}header{background:#18314c;color:white;padding:24px max(24px,calc((100% - 1040px)/2));}h1,h2,h3,p{margin-top:0}h1{margin-bottom:0}nav,.inline,.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav button{background:#fff;color:#18314c}nav button[aria-pressed=true]{background:#c9e7ff}main{max-width:1040px;margin:28px auto;padding:0 24px}.panel{background:white;border:1px solid #c6d0db;border-radius:10px;padding:22px;margin-bottom:20px}label{display:block;font-weight:650;margin:10px 0 5px}input,select,textarea{font:inherit;padding:10px;border:1px solid #687b90;border-radius:5px;max-width:100%;width:100%;color:#172538;background:white}form button{margin-top:14px}button{font:inherit;font-weight:600;border:1px solid #264968;border-radius:5px;background:#214b70;color:white;padding:9px 16px;cursor:pointer}button:disabled{opacity:.65;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #a54b00;outline-offset:3px}.cards{padding:0;list-style:none}.cards li{border:1px solid #c6d0db;padding:15px;border-radius:6px;margin:10px 0;overflow-wrap:anywhere}.ticket,.task-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ticket>div,.task-card strong{flex:1;min-width:0}.ticket p{margin:4px 0}.pill{background:#e4edf4;color:#16324b;border-radius:20px;padding:4px 10px;font-size:14px}.link{background:none;color:#174a74;border:none;padding:0;text-align:left;text-decoration:underline}.filters>div{flex:1;min-width:180px}.error{background:#fff1ef;color:#8c2016;padding:12px;border:1px solid #b42e20}.skip{position:absolute;left:8px;top:-100px;background:white;color:#172538;padding:8px}.skip:focus{top:8px}.inline input{flex:1;min-width:150px}.inline button{margin:0}@media(max-width:540px){main{padding:0 12px}.panel{padding:14px}.ticket{align-items:flex-start}.ticket>div{flex-basis:100%}}
++.task-card{align-items:flex-start;gap:8px 12px}.task-title{flex:1 1 8rem;min-width:0;font-weight:700;overflow-wrap:anywhere}.pill{flex:none;white-space:nowrap}.pill-done{background:#dff3e4;color:#0f4a22}.filter-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin:16px 0;padding:12px;background:#f2f5f8;border:1px solid #c6d0db;border-radius:8px}.filter-bar>div{flex:1 1 12rem}.filter-count{margin:0}

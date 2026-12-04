@@ -1,0 +1,23 @@
+﻿PS> claude -p "Where is auth handled?" --allowedTools "Read Glob Grep"   (cwd: isolated copy WITH trimmed AGENTS.md/CLAUDE.md, 2026-12-03T10:58:16Z)
+Auth is JWT bearer tokens, and the core of it is in `fs-api/day12/security.py`.
+
+**Backend (FastAPI)**
+
+- **`fs-api/day12/security.py`**
+  - **Passwords:** hashed and checked with Argon2 (`hash_password`, `verify`, lines 20–27).
+  - **Token creation:** `issue()` (line 29) makes an HS256 JWT that lasts 30 minutes. It sets `sub`, `iss='employee-support'` and `aud='ticket-api'`. The signing key comes from the `JWT_SECRET` environment variable, which must be at least 32 characters or startup fails (line 14).
+  - **Checking requests:** `current_user()` (line 33) reads the Bearer token, decodes it (all claims are required), loads the `User`, and returns 401 if anything fails. `Current` (line 42) is a shortcut that endpoints use as a dependency to get the logged-in user.
+  - **Permissions:** `owner(user, owner_id)` allows the resource's owner or anyone with the agent role, otherwise it returns 403. `agent(user)` allows agents only (lines 43–48).
+- **`fs-api/day10/api.py`**
+  - **Login:** `POST /token` (line 115) takes the standard OAuth2 username/password form, checks the password and returns `{access_token, token_type}`.
+  - **Use in endpoints:** route handlers take `Current` and call `owner`/`agent` themselves. For example, line 186 blocks posting a comment as another user.
+  - **CORS:** allows the `Authorization` header from the Vite dev server origins (line 17).
+- **`fs-api/migrations/versions/day12_auth.py`:** the migration that added the auth columns, such as `password_hash` and `role`.
+
+**Frontend**
+
+- **`frontend/src/main.tsx:4`:** `login()` posts the form to `/token`, saves the token, then calls `/me` to get the user. Logging out clears the token.
+- **`frontend/src/lib/api.ts:13-16`:** the token is held in a module variable (in memory, not localStorage) and added to every request as `Authorization: Bearer …`.
+
+**Tests:** `fs-api/tests/test_day12.py` and `frontend/tests/auth.spec.ts`.
+exit=0

@@ -1,0 +1,15 @@
+
+> day-14-ticket-ui@1.0.0 test
+> playwright test
+
+
+Running 6 tests using 1 worker
+
+  ✓  1 tests\auth.spec.ts:13:1 › invalid credentials are rejected; employee sees only own tickets (5.0s)
+  ✓  2 tests\auth.spec.ts:26:1 › agent can see both employee tickets and change status (1.9s)
+  ✓  3 tests\sla.spec.ts:2:1 › SLA dashboard, overdue detail and resolving a ticket (1.8s)
+  ✓  4 tests\triage.spec.ts:32:3 › agent can accept a controlled suggestion and save the ticket (2.0s)
+  ✓  5 tests\triage.spec.ts:32:3 › agent can edit a controlled suggestion and save the ticket (2.5s)
+  ✓  6 tests\triage.spec.ts:61:1 › agent saves a manual ticket and sees chat fallback with the provider disabled (1.6s)
+
+  6 passed (18.3s)

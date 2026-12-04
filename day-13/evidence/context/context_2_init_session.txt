@@ -1,0 +1,12 @@
+﻿PS> claude -p "/init" --permission-mode acceptEdits --allowedTools "Read Glob Grep Write Edit"   (cwd: isolated copy without context files)
+I've created `CLAUDE.md` at the repo root. It's built from reading the code; I didn't run any of the commands or tests to check them.
+
+It covers:
+- **Commands:** setup, migrations, seeding, the backend server on port 8013, the dev server, build, and running the full test suites or a single test, for both backend and frontend.
+- **Credentials:** anything that touches the real database, auth or seeding has to go through `scripts/local_env.py`. Without it, the code quietly falls back to `day12.db` (the wrong database) and fails on the missing `JWT_SECRET`. The secrets themselves must never be printed or captured.
+- **Architecture:** the code is organised by training day. The live app is still in `day10/api.py`, with auth in `day12/security.py` and the SLA rules in `day13/sla.py`. The overdue logic exists twice, once in Python and once as a SQL query for `/tickets/sla-summary`, so they need to change together. The file also lists the migration order and which files are leftover exercises from earlier days.
+
+Things I noticed along the way:
+- The README says to read `CLAUDE_PROMPT.md` for the full workflow, but that file isn't in the repo.
+- `frontend/.env.example` still points to port 8012, while the README and the backend use 8013. I noted this in `CLAUDE.md` but didn't change the file.
+exit=0

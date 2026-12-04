@@ -1,0 +1,13 @@
+REGISTER: 201 role: employee password fields returned: none
+DATABASE: Argon2id hash stored; plaintext not stored
+LOGIN: 200; /me: 200
+WRONG PASSWORD: 401
+JWT HEADER: {"alg": "HS256", "typ": "JWT"}
+JWT CLAIMS: {"sub": "4", "iat": 1796149639, "exp": 1796151439, "iss": "employee-support", "aud": "ticket-api"}
+PATCH /tasks/1 | anonymous | HTTP 401
+PATCH /tasks/1 | other employee | HTTP 403
+PATCH /tasks/1 | owner | HTTP 200
+PATCH /tasks/1 | agent | HTTP 200
+employee ticket list | HTTP 200 | total=1
+agent ticket list | HTTP 200 | total=2
+Local API checks passed.
