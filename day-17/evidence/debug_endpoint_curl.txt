@@ -1,0 +1,5 @@
+# curl against isolated debug backend :8017 (no debugger attached)
+GET /debug/priority/high?broken=true -> {"detail":"Unknown priority key"} [HTTP 500]
+GET /debug/priority/high -> {"hours":24} [HTTP 200]
+GET /debug/priority/medium?broken=true -> {"detail":"Unknown priority key"} [HTTP 500]
+GET /debug/missing -> {"detail":"Not Found"} [HTTP 404]

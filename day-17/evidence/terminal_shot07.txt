@@ -1,0 +1,18 @@
+
+=== pytest tests/test_day17.py -v -rs   (test_chroma must PASS, not skip) ===
+tests/test_day17.py::test_scope_resolved_only PASSED                     [ 12%]
+tests/test_day17.py::test_fixture_vectors PASSED                         [ 25%]
+tests/test_day17.py::test_chroma PASSED                                  [ 37%]
+tests/test_day17.py::test_search_endpoint PASSED                         [ 50%]
+tests/test_day17.py::test_embedding_cache_only_embeds_new_documents PASSED [ 62%]
+tests/test_day17.py::test_scores_sorted_descending_and_top_three PASSED  [ 75%]
+tests/test_day17.py::test_provider_disabled_raises_and_endpoint_503 PASSED [ 87%]
+tests/test_day17.py::test_agent_sees_all_resolved_employee_sees_own_and_missing_record_404 PASSED [100%]
+============================== 8 passed in 3.64s ==============================
+
+=== POST /knowledge/similar (agent token; EMBEDDING_MODE=fixture, lexical stand-in) ===
+query: VPN connection drops every few minutes -> HTTP 200
+  #3   cosine=0.3746  VPN disconnect
+  #8   cosine=0.1291  Wi-Fi access
+  #4   cosine=0.0000  Laptop battery
+no token -> HTTP 401

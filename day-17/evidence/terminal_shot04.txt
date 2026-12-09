@@ -1,0 +1,32 @@
+
+=== fs-api/async_tasks routers and routes ===
+modules: ai.py (15 lines), auth.py (32 lines), db.py (12 lines), main.py (24 lines), tasks.py (37 lines)
+tasks.py   @router.get('/tasks',response_model=list[TaskOut])
+tasks.py   @router.post('/tasks',response_model=TaskOut,status_code=201)
+tasks.py   @router.get('/tasks/{id}',response_model=TaskOut)
+tasks.py   @router.put('/tasks/{id}',response_model=TaskOut)
+tasks.py   @router.patch('/tasks/{id}',response_model=TaskOut)
+tasks.py   @router.delete('/tasks/{id}',status_code=204)
+auth.py    @router.post('/register',response_model=UserOut,status_code=201)
+auth.py    @router.post('/token',response_model=TokenOut)
+auth.py    @router.get('/me',response_model=UserOut)
+ai.py      @router.post('/summarize')
+
+=== python scripts\async_walkthrough.py  (async_tasks on :8019, tokens redacted) ===
+register user a                        -> 201 {"name":"Async A","email":"async_a_46514b@example.test","id":18,"role":"employ
+login user a                           -> 200 <token redacted>
+register user b                        -> 201 {"name":"Async B","email":"async_b_5a131e@example.test","id":19,"role":"employ
+login user b                           -> 200 <token redacted>
+GET /tasks without token               -> 401 {"detail":"Not authenticated"}
+GET /me with token                     -> 200 {"name":"Async A","email":"async_a_46514b@example.test","id":18,"role":"employ
+POST /tasks (A)                        -> 201 {"title":"async task","completed":false,"due_date":null,"id":1}
+GET /tasks (A)                         -> 200 [{"title":"async task","completed":false,"due_date":null,"id":1}]
+GET /tasks/1 (A)                       -> 200 {"title":"async task","completed":false,"due_date":null,"id":1}
+PATCH /tasks/1 (A)                     -> 200 {"title":"async task","completed":true,"due_date":null,"id":1}
+GET /tasks/1 as other user (B)         -> 403 {"detail":"Access denied"}
+GET /tasks/999999 (A)                  -> 404 {"detail":"Task not found"}
+POST /summarize as employee            -> 403 {"detail":"Agent role required"}
+DELETE /tasks/1 (A)                    -> 204 
+GET /tasks/1 after delete              -> 404 {"detail":"Task not found"}
+agent login -> 200
+POST /summarize as agent (disabled)    -> 503 {"detail":"Summarization unavailable"}

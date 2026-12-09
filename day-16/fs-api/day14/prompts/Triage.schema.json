@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "enum": [
+        "access",
+        "network",
+        "hardware",
+        "software",
+        "other"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "priority": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Priority",
+      "type": "string"
+    },
+    "suggested_reply": {
+      "title": "Suggested Reply",
+      "type": "string"
+    }
+  },
+  "required": [
+    "category",
+    "priority",
+    "suggested_reply"
+  ],
+  "title": "Triage",
+  "type": "object"
+}

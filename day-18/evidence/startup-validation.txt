@@ -1,0 +1,6 @@
+$ docker run (disposable) with NO JWT_SECRET/DATABASE_URL, image day-18-api, no volumes
+    raise RuntimeError('Set JWT_SECRET to a random secret of at least 32 characters')
+RuntimeError: Set JWT_SECRET to a random secret of at least 32 characters
+--- bad DB host (disposable, JWT set to throwaway value):
+sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'nohost': [Errno -2] Name or service not known
+(Background on this error at: https://sqlalche.me/e/20/e3q8)

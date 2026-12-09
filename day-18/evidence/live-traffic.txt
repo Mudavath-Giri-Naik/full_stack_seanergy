@@ -1,0 +1,15 @@
+login agent@example.test 200
+login anita@example.test 200
+bad login 401
+me id 1
+create 201
+read 200
+patch 200
+list 200
+unauth 401
+employee ops forbidden 403
+triage (provider disabled) 200
+summarize (provider disabled) 422
+delete 204
+404 404
+ops 200

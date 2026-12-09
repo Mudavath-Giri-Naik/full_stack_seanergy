@@ -1,0 +1,9 @@
+.venv
+__pycache__
+**/__pycache__
+*.db
+*.jsonl
+.env*
+.pytest_cache
+.coverage
+telemetry

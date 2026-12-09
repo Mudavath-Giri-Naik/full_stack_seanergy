@@ -1,0 +1,4 @@
+# Similar resolved tickets
+As an employee, I can retrieve up to three similar resolved tickets that I own. As a support agent, I can retrieve resolved tickets across the support workspace. Suggestions are read-only and display cosine similarity, not confidence. Open tickets and the current ticket are excluded; unavailable provider returns a recoverable error. Inputs are masked before embedding. A training corpus is capped at 500 authorized rows; index rebuilt per query for correctness, not scale. Target local p95 <1500 ms; measure honestly with the selected provider. Review ten queries manually and record relevance.
+## Plan
+1. Seed corpus and define acceptance criteria. 2. Implement scoped retrieval, Chroma ranking and endpoint. 3. Connect UI. 4. Test access, exclusions, errors and ranking. 5. Evaluate ten queries, profile before/after and prepare PR.

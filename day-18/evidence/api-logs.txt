@@ -1,0 +1,15 @@
+api-1  |         "http.response.status_code": 200
+api-1  |     },
+api-1  |     "events": [],
+api-1  |     "links": [],
+api-1  |     "resource": {
+api-1  |         "attributes": {
+api-1  |             "telemetry.sdk.language": "python",
+api-1  |             "telemetry.sdk.name": "opentelemetry",
+api-1  |             "telemetry.sdk.version": "1.46.1",
+api-1  |             "service.instance.id": "d84ce3de-a75e-49b5-a917-f66cbb40e3a7",
+api-1  |             "service.name": "employee-support"
+api-1  |         },
+api-1  |         "schema_url": ""
+api-1  |     }
+api-1  | }

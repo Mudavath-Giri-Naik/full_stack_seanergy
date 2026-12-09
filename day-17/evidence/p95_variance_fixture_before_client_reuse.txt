@@ -1,0 +1,7 @@
+concurrency=10  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":1562.63,"mean_ms":701.49}
+concurrency=10  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":964.74,"mean_ms":617.76}
+concurrency=10  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":945.02,"mean_ms":565.08}
+concurrency=10  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":994.17,"mean_ms":591.11}
+concurrency=10  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":935.71,"mean_ms":599.81}
+concurrency=4  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":4,"errors":0,"p95_ms":378.38,"mean_ms":220.3}
+concurrency=1  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":1,"errors":0,"p95_ms":89.57,"mean_ms":80.68}

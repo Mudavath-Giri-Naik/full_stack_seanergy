@@ -1,0 +1,14 @@
+[
+  {
+    "day_utc": "2026-12-09",
+    "requests": 26,
+    "errors": 5,
+    "llm_calls": 1,
+    "llm_errors": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "known_cost_usd": 0.0,
+    "unknown_cost_calls": 1,
+    "p95_ms": 650.76
+  }
+]

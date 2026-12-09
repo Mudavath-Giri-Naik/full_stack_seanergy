@@ -1,0 +1,26 @@
+# Breakpoint set on served /src/debug.tsx line 10, column 4 (the key calculation)
+# PAUSED. call stack:
+  0. calculate  line 10
+  1. executeDispatch  line 15003
+  2. runWithFiberInDEV  line 1396
+  3. processDispatchQueue  line 15039
+# scope chain:
+  scope: local
+     hours = Object
+     priority = high
+     key = undefined
+  scope: closure
+     result = undefined
+     setResult = function () { [native code] }
+     broken = true
+     setBroken = function () { [native code] }
+     calculate = undefined
+     network = undefined
+  scope: module
+# watch (evaluated on paused frame): priority = "high"  broken = true  key candidate = "HIGH"  hours[key] = 
+# result shown after resume with defect ON: "undefined" (undefined => key HIGH is not in {high,medium,low})
+# second pause, defect OFF: key = "high"
+# result with defect OFF: "24"
+# network, defect ON  : 404 GET http://localhost:8017/debug/missing
+# network, defect OFF : 200 GET http://localhost:8017/debug/priority/high
+# saved screenshots/screenshot_08.png

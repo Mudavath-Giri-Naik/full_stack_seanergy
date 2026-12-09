@@ -1,0 +1,10 @@
+POST /ai/triage no token -> 401
+POST /ai/triage employee -> 403
+POST /ai/triage agent -> 200
+ keys: ['message', 'metrics', 'mode', 'suggestion', 'suggestion_id']
+ mode: manual | suggestion: None | message: AI unavailable. Continue with manual triage.
+ metrics keys: ['attempts', 'input_tokens', 'latency_ms', 'output_tokens', 'provider', 'valid']
+ provider/attempts/valid/tokens: disabled 1 False 0 0
+POST /summarize employee -> 403
+POST /summarize agent (provider disabled) -> 503
+(bearer tokens and passwords intentionally not printed)

@@ -1,0 +1,20 @@
+
+=== profile_search.py  BEFORE (lazy chromadb import) / AFTER (startup warm + shared client + cache) ===
+--- before (evidence\profile_search_before.txt)
+cold rank #1                156.5 ms
+warm rank #2                 27.2 ms
+warm rank #3                 24.7 ms
+--- after, live now:
+startup warm()              133.9 ms (paid once at server start)
+cold rank #1                 17.9 ms
+warm rank #2                 11.0 ms
+warm rank #3                 13.1 ms
+
+=== POST /knowledge/similar  fixture provider, warm server, 60 requests, errors counted ===
+requests conc errors mean_ms p95_ms
+      60   10      0  398.46 727.48
+      60   10      0  362.65 601.54
+      60   10      0  380.57 638.38
+      60    1      0   46.61  49.57
+Warm server (Chroma warmed at start). Single runs vary on this machine; see evidence\p95_*.txt.
+Target p95 < 1500 ms. fixture = local lexical vectors (no network); OpenAI p95 NOT measured (no approved key).

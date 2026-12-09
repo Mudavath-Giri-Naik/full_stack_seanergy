@@ -1,0 +1,37 @@
+# before (time.sleep blocks event loop) / after (await asyncio.sleep), 60 requests, concurrency 10
+run 1 before
+{
+  "url": "http://localhost:8019/benchmark/before",
+  "requests": 60,
+  "concurrency": 10,
+  "errors": 0,
+  "p95_ms": 1206.53,
+  "mean_ms": 632.26
+}
+run 1 after
+{
+  "url": "http://localhost:8019/benchmark/after",
+  "requests": 60,
+  "concurrency": 10,
+  "errors": 0,
+  "p95_ms": 395.03,
+  "mean_ms": 129.76
+}
+run 2 before
+{
+  "url": "http://localhost:8019/benchmark/before",
+  "requests": 60,
+  "concurrency": 10,
+  "errors": 0,
+  "p95_ms": 1214.97,
+  "mean_ms": 615.71
+}
+run 2 after
+{
+  "url": "http://localhost:8019/benchmark/after",
+  "requests": 60,
+  "concurrency": 10,
+  "errors": 0,
+  "p95_ms": 523.99,
+  "mean_ms": 153.39
+}

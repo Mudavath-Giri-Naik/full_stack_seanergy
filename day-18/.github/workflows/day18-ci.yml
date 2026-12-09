@@ -1,0 +1,37 @@
+name: Day 18 CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      LLM_APPROVED: '0'
+      LLM_PROVIDER: disabled
+      EMBEDDING_MODE: fixture
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install backend
+        run: pip install -r fs-api/requirements.txt
+      - name: Lint backend
+        run: ruff check fs-api/day17 fs-api/day18 fs-api/async_tasks --select E9,F63,F7,F82
+      - name: Backend tests
+        working-directory: fs-api
+        run: python -m pytest -q
+      - name: Install frontend
+        working-directory: frontend
+        run: npm ci || npm install
+      - name: Typecheck and build
+        working-directory: frontend
+        run: npm run build
+      - name: Build API image
+        run: docker build -t support-api:ci fs-api
+      - name: Build web image
+        run: docker build -t support-web:ci frontend

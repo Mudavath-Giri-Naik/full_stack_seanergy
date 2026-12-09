@@ -1,0 +1,14 @@
+$ docker compose restart api web
+ Container day-18-web-1 Restarting 
+ Container day-18-api-1 Restarting 
+ Container day-18-web-1 Started 
+ Container day-18-api-1 Started 
+$ docker compose ps
+NAME           IMAGE                COMMAND                  SERVICE   CREATED         STATUS                    PORTS
+day-18-api-1   day-18-api           "sh -c 'python -m al…"   api       2 minutes ago   Up 27 seconds (healthy)   127.0.0.1:8018->8000/tcp
+day-18-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        2 minutes ago   Up 2 minutes (healthy)    5432/tcp
+day-18-web-1   day-18-web           "/docker-entrypoint.…"   web       2 minutes ago   Up 27 seconds             127.0.0.1:8080->80/tcp
+$ curl /health
+{"status":"ok","database":"reachable"}
+login after restart + /me: 200
+telemetry persisted across restart, requests = 35
