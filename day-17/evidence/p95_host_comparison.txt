@@ -1,0 +1,8 @@
+host=127.0.0.1 concurrency=10  {"url":"http://127.0.0.1:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":430.0,"mean_ms":340.01}
+host=127.0.0.1 concurrency=10  {"url":"http://127.0.0.1:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":471.85,"mean_ms":300.46}
+host=127.0.0.1 concurrency=10  {"url":"http://127.0.0.1:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":412.51,"mean_ms":322.82}
+host=127.0.0.1 concurrency=1  {"url":"http://127.0.0.1:8016/knowledge/similar","requests":60,"concurrency":1,"errors":0,"p95_ms":44.33,"mean_ms":38.72}
+host=localhost concurrency=10  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":676.23,"mean_ms":392.31}
+host=localhost concurrency=10  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":635.82,"mean_ms":387.47}
+host=localhost concurrency=10  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":10,"errors":0,"p95_ms":736.89,"mean_ms":416.44}
+host=localhost concurrency=1  {"url":"http://localhost:8016/knowledge/similar","requests":60,"concurrency":1,"errors":0,"p95_ms":52.29,"mean_ms":51.04}

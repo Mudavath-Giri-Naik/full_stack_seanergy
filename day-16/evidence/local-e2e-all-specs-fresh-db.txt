@@ -1,0 +1,21 @@
+﻿
+Running 7 tests using 1 worker
+
+..\.venv\Scripts\python.exe : (node:9464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being 
+set.
+At line:1 char:532
++ ... _COLOR='0'; ..\.venv\Scripts\python.exe ../scripts/local_env.py npx.c ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:9464) War... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests\auth.spec.ts:13:1 › invalid credentials are rejected; employee sees only own tickets (1.6s)
+  ✓  2 tests\auth.spec.ts:26:1 › agent can see both employee tickets and change status (700ms)
+  ✓  3 tests\day16.spec.ts:9:1 › create, update and close a ticket (900ms)
+  ✓  4 tests\day16.spec.ts:26:1 › employee ownership and sign out (609ms)
+  ✓  5 tests\day16.spec.ts:31:1 › triage manual fallback preserves human review (818ms)
+  ✓  6 tests\sla.spec.ts:2:1 › SLA dashboard, overdue detail and resolving a ticket (668ms)
+  ✓  7 tests\triage.spec.ts:2:1 › agent reviews and overrides a schema-valid suggestion (controlled response) (653ms)
+
+  7 passed (7.4s)

@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tickets
+      POSTGRES_USER: tickets
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U tickets -d tickets']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    build: ./fs-api
+    environment:
+      DATABASE_URL: postgresql+psycopg://tickets:${POSTGRES_PASSWORD}@db:5432/tickets
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      EMPLOYEE_PASSWORD: ${EMPLOYEE_PASSWORD:?Set EMPLOYEE_PASSWORD}
+      SECOND_EMPLOYEE_PASSWORD: ${SECOND_EMPLOYEE_PASSWORD:?Set SECOND_EMPLOYEE_PASSWORD}
+      AGENT_PASSWORD: ${AGENT_PASSWORD:?Set AGENT_PASSWORD}
+      LLM_PROVIDER: ${LLM_PROVIDER:-disabled}
+      LLM_APPROVED: ${LLM_APPROVED:-0}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      EMBEDDING_MODE: ${EMBEDDING_MODE:-disabled}
+      LLM_INPUT_USD_PER_MILLION: ${LLM_INPUT_USD_PER_MILLION:-}
+      LLM_OUTPUT_USD_PER_MILLION: ${LLM_OUTPUT_USD_PER_MILLION:-}
+      TELEMETRY_FILE: /app/telemetry/events.jsonl
+      TRIAGE_LOG: /app/telemetry/triage.jsonl
+    depends_on:
+      db: {condition: service_healthy}
+    volumes: [telemetry:/app/telemetry]
+    ports: ['127.0.0.1:8018:8000']
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  web:
+    build: ./frontend
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ['127.0.0.1:8080:80']
+volumes:
+  pgdata:
+  telemetry:

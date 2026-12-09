@@ -1,0 +1,24 @@
+
+=== Local changes vs starting package (evidence\day17-local-changes.patch) ===
+diff --git a/a/fs-api/day17/search.py b/fs-api/day17/search.py
+diff --git a/a/fs-api/day10/api.py b/fs-api/day10/api.py
+diff --git a/a/fs-api/tests/test_day17.py b/fs-api/tests/test_day17.py
+diff --git a/a/frontend/tests/day17.spec.ts b/frontend/tests/day17.spec.ts
+added lines: 119   removed lines: 7
+New files: scripts\async_walkthrough.py profile_search.py capture_*.ps1 shots\*.ps1 frontend\capture_browser.mjs
+
+=== docs\PR.md (draft only - no PR opened, nothing pushed) ===
+# Day 17 knowledge search
+**Status: draft text only. No PR has been opened and nothing has been pushed.**
+## Changes
+## Test results
+## Evaluation
+## Known limits
+## Questions for reviewers
+1. **Embedding scope:** The cache key uses masked text, mode and model, and scoping happens in SQL before ranking. Is that suf...
+2. **Performance:** For the OpenAI path each request still sends the query (and any uncached rows) over the network with a 10 ...
+## Reviewer feedback
+_None yet — reviewer feedback is external and is not generated here._
+
+=== git log -1 (latest commit predates this work; nothing committed, pushed or opened as a PR) ===
+b303b0a chore: push full workspace (day-10 to day-15 code, docs, evidence)

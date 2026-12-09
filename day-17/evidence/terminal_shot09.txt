@@ -1,0 +1,20 @@
+
+=== python scripts\evaluate.py   (API http://localhost:8016, EMBEDDING_MODE=fixture - lexical, NOT semantic) ===
+"expected_title_hits": 10,
+"queries": 10,
+"p95_ms": 82.76,
+"mode": "fixture",
+
+=== evidence\retrieval.csv  (top-3 titles; manual_relevant is for the human reviewer) ===
+#  query                                 expected         hit   ms   manual   top-3 returned titles
+1  VPN connection drops every few minute VPN disconnect   True  82   (blank)  VPN disconnect, Wi-Fi access, Laptop battery
+2  Laptop loses charge very fast         Laptop battery   True  48   (blank)  MFA device, Laptop battery, Password reset
+3  Cannot sign in because password expir Password reset   True  45   (blank)  Password reset, Laptop battery, Printer jam
+4  Paper stuck inside printer            Printer jam      True  41   (blank)  Printer jam, Software install, MFA device
+5  Outlook stopped receiving mail        Email sync       True  46   (blank)  Email sync, Disk space, MFA device
+6  Cannot connect to wireless Wi-Fi      Wi-Fi access     True  44   (blank)  Wi-Fi access, Password reset, Printer jam
+7  Need permission to install applicatio Software install True  43   (blank)  Software install, Disk space, Password reset
+8  Lost phone cannot authenticate        MFA device       True  48   (blank)  MFA device, Printer jam, Disk space
+9  Storage full on computer              Disk space       True  43   (blank)  Disk space, VPN disconnect, Email sync
+10 Second screen shows no picture        Monitor blank    True  41   (blank)  MFA device, VPN disconnect, Monitor blank
+expected-title hits: 10 / 10   manual relevant: 0 / 10 (pending human review)

@@ -1,0 +1,7 @@
+import chromadb            4291.7 ms
+import day17.search         825.1 ms
+embed 11 texts (fixture)      0.8 ms
+startup warm()              170.2 ms (paid once at server start)
+cold rank #1                 57.6 ms
+warm rank #2                 24.8 ms
+warm rank #3                 30.8 ms

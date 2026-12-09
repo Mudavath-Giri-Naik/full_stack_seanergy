@@ -1,0 +1,38 @@
+diff --git a/reference/triage_before.py b/fs-api/day14/service.py
+index ead0f7b..c3e610a 100644
+--- a/reference/triage_before.py
++++ b/fs-api/day14/service.py
+@@ -39,18 +39,28 @@ def call(system,text,schema=None,kind=None):
+         result=client.messages.create(**kwargs); output=''.join(b.text for b in result.content if b.type=='text')
+         return schema.model_validate_json(output) if schema else output,result.usage.input_tokens,result.usage.output_tokens
+     raise RuntimeError('No enabled provider')
++def validate_suggestion(raw):
++    result=Triage.model_validate(raw)
++    result.suggested_reply=mask(result.suggested_reply)
++    if not result.suggested_reply.strip() or len(result.suggested_reply)>1000:
++        raise ValueError('invalid reply')
++    return result
++
++def should_retry(attempt,exc):
++    return attempt==1 and not isinstance(exc,(RuntimeError,KeyError,ImportError))
++
+ def suggest(title,description,invoke=None):
+-    invoke=invoke or call; started=time.monotonic(); attempts=0; tokens_in=tokens_out=0; valid=False
++    invoke=invoke or call; started=time.monotonic(); tokens_in=tokens_out=0; result=None
+     for attempts in (1,2):
+         try:
+             raw,ti,to=invoke(PROMPT,mask(title+'\n'+description),Triage)
+             tokens_in+=ti; tokens_out+=to
+-            result=Triage.model_validate(raw); result.suggested_reply=mask(result.suggested_reply)
+-            if not result.suggested_reply.strip() or len(result.suggested_reply)>1000: raise ValueError('invalid reply')
+-            valid=True; break
++            result=validate_suggestion(raw)
++            break
+         except Exception as exc:
+-            if attempts==1 and not isinstance(exc,(RuntimeError,KeyError,ImportError)):
++            if should_retry(attempts,exc):
+                 time.sleep(.15); continue
+             break
++    valid=result is not None
+     metrics={'provider':provider(),'attempts':attempts,'valid':valid,'input_tokens':tokens_in,'output_tokens':tokens_out,'latency_ms':round((time.monotonic()-started)*1000,1)}
+     return {'mode':'suggestion' if valid else 'manual','suggestion':result.model_dump() if valid else None,'message':'Review before applying.' if valid else 'AI unavailable. Continue with manual triage.','metrics':metrics}

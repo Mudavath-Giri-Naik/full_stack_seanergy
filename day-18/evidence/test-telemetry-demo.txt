@@ -1,0 +1,157 @@
+=== TEST TELEMETRY (injected response, test prices) ===
+{
+    "name": "llm.call",
+    "context": {
+        "trace_id": "0xf9289edb6a5f9e31d44004841d272446",
+        "span_id": "0x2feaaab8e3d4d32f",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x45a9d6f087ff73dd",
+    "start_time": "2026-12-09T13:22:14.788645Z",
+    "end_time": "2026-12-09T13:22:14.791677Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "llm.provider": "injected-test",
+        "llm.input_tokens": 120,
+        "llm.output_tokens": 45,
+        "llm.latency_ms": 0.06,
+        "llm.cost_usd": 0.00042
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "60770322-13cb-4006-99ed-bb4990995a69",
+            "service.name": "employee-support"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "api.request",
+    "context": {
+        "trace_id": "0xf9289edb6a5f9e31d44004841d272446",
+        "span_id": "0x45a9d6f087ff73dd",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": null,
+    "start_time": "2026-12-09T13:22:14.788645Z",
+    "end_time": "2026-12-09T13:22:14.792461Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "http.route": "/ai/triage",
+        "http.response.status_code": 200
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "60770322-13cb-4006-99ed-bb4990995a69",
+            "service.name": "employee-support"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "llm.call",
+    "context": {
+        "trace_id": "0xd07141aafbb9b55484d04998521dd050",
+        "span_id": "0x905744b1d24db233",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x49148dc423a8fd30",
+    "start_time": "2026-12-09T13:22:14.793069Z",
+    "end_time": "2026-12-09T13:22:14.797407Z",
+    "status": {
+        "status_code": "ERROR",
+        "description": "TimeoutError: "
+    },
+    "attributes": {
+        "llm.provider": "injected-test",
+        "llm.latency_ms": 0.12
+    },
+    "events": [
+        {
+            "name": "exception",
+            "timestamp": "2026-12-09T13:22:14.797407Z",
+            "attributes": {
+                "exception.type": "TimeoutError",
+                "exception.message": "",
+                "exception.stacktrace": "Traceback (most recent call last):\n  File \"E:\\full_stack_seanergy\\day-18\\.venv\\Lib\\site-packages\\opentelemetry\\trace\\__init__.py\", line 634, in use_span\n    yield span\n  File \"E:\\full_stack_seanergy\\day-18\\.venv\\Lib\\site-packages\\opentelemetry\\sdk\\trace\\__init__.py\", line 1252, in start_as_current_span\n    yield span\n  File \"E:\\full_stack_seanergy\\day-18\\fs-api\\day18\\telemetry.py\", line 33, in wrapped\n    result,ti,to=original(*args,**kwargs)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\full_stack_seanergy\\day-18\\scripts\\test_telemetry_demo.py\", line 11, in bad\n    def bad():raise TimeoutError()\n              ^^^^^^^^^^^^^^^^^^^^\nTimeoutError\n",
+                "exception.escaped": "False"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "60770322-13cb-4006-99ed-bb4990995a69",
+            "service.name": "employee-support"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "api.request",
+    "context": {
+        "trace_id": "0xd07141aafbb9b55484d04998521dd050",
+        "span_id": "0x49148dc423a8fd30",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": null,
+    "start_time": "2026-12-09T13:22:14.793069Z",
+    "end_time": "2026-12-09T13:22:14.799521Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {},
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "60770322-13cb-4006-99ed-bb4990995a69",
+            "service.name": "employee-support"
+        },
+        "schema_url": ""
+    }
+}
+=== TEST DAILY REPORT ===
+[
+  {
+    "day_utc": "2026-12-09",
+    "requests": 1,
+    "errors": 1,
+    "llm_calls": 2,
+    "llm_errors": 1,
+    "input_tokens": 120,
+    "output_tokens": 45,
+    "known_cost_usd": 0.00042,
+    "unknown_cost_calls": 1,
+    "p95_ms": 12.0
+  }
+]
+=== TEST JSONL EVENTS ===
+{"timestamp":"2026-12-09T13:22:14.788645+00:00","event":"llm.call","trace_id":"f9289edb6a5f9e31d44004841d272446","provider":"injected-test","latency_ms":0.06,"input_tokens":120,"output_tokens":45,"cost_usd":0.00042,"outcome":"ok"}
+{"timestamp":"2026-12-09T13:22:14.793069+00:00","event":"llm.call","trace_id":"d07141aafbb9b55484d04998521dd050","provider":"injected-test","latency_ms":0.12,"input_tokens":null,"output_tokens":null,"cost_usd":null,"outcome":"error","error_type":"TimeoutError"}
+{"timestamp":"2026-12-09T13:22:14.797407+00:00","event":"http.request","trace_id":"d07141aafbb9b55484d04998521dd050","route":"/ai/triage","method":"POST","status":502,"latency_ms":12.0}
+

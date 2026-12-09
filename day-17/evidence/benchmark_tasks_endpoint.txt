@@ -1,0 +1,9 @@
+# real endpoint GET /tasks (agent token)
+{
+  "url": "http://localhost:8019/tasks",
+  "requests": 60,
+  "concurrency": 10,
+  "errors": 0,
+  "p95_ms": 470.73,
+  "mean_ms": 222.55
+}

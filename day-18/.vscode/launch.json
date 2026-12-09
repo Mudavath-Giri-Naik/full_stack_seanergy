@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Day 17 conditional breakpoint",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "day17.debug_exercise:app",
+        "--port",
+        "8017"
+      ],
+      "cwd": "${workspaceFolder}/fs-api",
+      "justMyCode": true
+    }
+  ]
+}

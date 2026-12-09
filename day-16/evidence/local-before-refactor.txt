@@ -1,0 +1,22 @@
+﻿.......................................................                  [100%]
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  E:\full_stack_seanergy\day-16\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.18-final-0 _______________
+
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+day10\api.py          188      3    98%   98, 103-104
+day10\db.py            49      1    98%   49
+day12\security.py      41      1    98%   17
+day13\sla.py           11      0   100%
+day14\routes.py        59     10    83%   38-47
+day14\service.py       54     14    74%   27-41
+-------------------------------------------------
+TOTAL                 402     29    93%
+Required test coverage of 80% reached. Total coverage: 92.79%
+55 passed, 1 warning in 16.54s

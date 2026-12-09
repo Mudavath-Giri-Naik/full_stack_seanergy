@@ -1,0 +1,41 @@
+diff --git a/evidence/day16.spec.before-fix.ts b/frontend/tests/day16.spec.ts
+index 14d1fb8..ef643e7 100644
+--- a/evidence/day16.spec.before-fix.ts
++++ b/frontend/tests/day16.spec.ts
+@@ -6,14 +6,22 @@ async function login(page:import('@playwright/test').Page,agent=true){
+  await page.getByRole('button',{name:'Sign in',exact:true}).click();
+  await expect(page.getByText(agent?'Support Agent | agent':'Anita Rao | employee')).toBeVisible();
+ }
+-test('create, update and close a ticket',async({page})=>{
++test('create, update and close a ticket',async({page,request})=>{
+  await login(page); const title='QA lifecycle '+randomUUID();
+  await page.getByRole('button',{name:'New ticket',exact:true}).click();
+  await page.getByLabel('Title (required)').fill(title);await page.getByLabel('Description (required)').fill('VPN connection requires review');
+  await page.getByLabel('Requester (required)').selectOption({label:'Anita Rao'});
+  await page.getByRole('button',{name:'Create ticket',exact:true}).click();await expect(page.getByRole('heading',{name:title})).toBeVisible();
+- for(const status of ['in_progress','closed']){await page.getByLabel('Change status').selectOption(status);await page.getByRole('button',{name:'Save status'}).click();await expect(page.getByText(status==='closed'?'Closed':'In progress',{exact:true})).toBeVisible();}
++ // Fix: the status <select> also contains "In progress"/"Closed" options, so assert on the "Current status" <strong> only.
++ const current=page.getByText(/Current status:/).locator('strong');
++ for(const status of ['in_progress','closed']){await page.getByLabel('Change status').selectOption(status);await page.getByRole('button',{name:'Save status'}).click();await expect(current).toHaveText(status==='closed'?'Closed':'In progress');}
+  await expect(page.getByText('Completed',{exact:true})).toBeVisible();
++ // Verify the closed status is persisted in the backend, not only rendered in the UI.
++ const id=Number((await page.getByRole('heading',{name:/^Ticket #\d+$/}).textContent())!.replace('Ticket #',''));
++ const api=process.env.API_URL||'http://127.0.0.1:8000';
++ const token=await request.post(api+'/token',{form:{username:'agent@example.test',password:process.env.AGENT_PASSWORD!}});expect(token.ok()).toBeTruthy();
++ const saved=await request.get(`${api}/tickets/${id}`,{headers:{Authorization:'Bearer '+(await token.json()).access_token}});
++ expect(saved.status()).toBe(200);expect((await saved.json()).status).toBe('closed');expect((await saved.json()).title).toBe(title);
+ });
+ test('employee ownership and sign out',async({page})=>{
+  await login(page,false);await expect(page.getByText('Anita Rao: workstation access')).toBeVisible();await expect(page.getByText('Ravi Kumar: workstation access')).toHaveCount(0);
+diff --git a/evidence/AiTriage.before-fix.tsx b/frontend/src/components/AiTriage.tsx
+index 4d4668f..b966a39 100644
+--- a/evidence/AiTriage.before-fix.tsx
++++ b/frontend/src/components/AiTriage.tsx
+@@ -6,6 +6,6 @@ export function AiTriage({title,description,onApply}:{title:string;description:s
+  const [result,setResult]=useState<Result|null>(null),[draft,setDraft]=useState<Suggestion>({category:'other',priority:'medium',suggested_reply:''}),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+  async function generate(){setBusy(true);setNotice('');setResult(null);try{const r=await api<Result>('/ai/triage',{method:'POST',body:JSON.stringify({title,description})});setResult(r);setDraft(r.suggestion||{category:'other',priority:'medium',suggested_reply:''});setNotice(r.message)}catch(e){setNotice(message(e)+' — continue manually.')}finally{setBusy(false)}}
+  async function apply(){if(!result)return;setBusy(true);try{await api('/ai/decision',{method:'POST',body:JSON.stringify({suggestion_id:result.suggestion_id,action:result.mode==='manual'?'manual':JSON.stringify(draft)===JSON.stringify(result.suggestion)?'accept':'edit',final:draft})});onApply(draft);setNotice('Review saved. No reply has been sent.');}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+- return <section className="panel"><h3>AI triage</h3><button type="button" disabled={busy||!title.trim()||!description.trim()} onClick={generate}>{busy?'Working…':'Suggest category & priority'}</button><p role="status">{notice}</p>{result&&<><label htmlFor="ai-cat">Category</label><select id="ai-cat" value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value as Category})}>{['access','network','hardware','software','other'].map(c=><option key={c}>{c}</option>)}</select><label htmlFor="ai-priority">Suggested priority</label><select id="ai-priority" value={draft.priority} onChange={e=>setDraft({...draft,priority:e.target.value as Priority})}>{['low','medium','high'].map(p=><option key={p}>{p}</option>)}</select><label htmlFor="ai-reply">Suggested reply (editable)</label><textarea id="ai-reply" value={draft.suggested_reply} maxLength={1000} onChange={e=>setDraft({...draft,suggested_reply:e.target.value})}/><p>{result.metrics.latency_ms} ms | tokens {result.metrics.input_tokens} in / {result.metrics.output_tokens} out</p><button type="button" disabled={busy||!draft.suggested_reply.trim()} onClick={apply}>Apply reviewed suggestion</button></>}</section>
++ return <section className="panel"><h3>AI triage</h3><button type="button" disabled={busy||!title.trim()||!description.trim()} onClick={generate}>{busy?'Working…':'Suggest category & priority'}</button><p role="status">{notice}</p>{result&&<><label htmlFor="ai-cat">Suggested category</label><select id="ai-cat" value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value as Category})}>{['access','network','hardware','software','other'].map(c=><option key={c}>{c}</option>)}</select><label htmlFor="ai-priority">Suggested priority</label><select id="ai-priority" value={draft.priority} onChange={e=>setDraft({...draft,priority:e.target.value as Priority})}>{['low','medium','high'].map(p=><option key={p}>{p}</option>)}</select><label htmlFor="ai-reply">Suggested reply (editable)</label><textarea id="ai-reply" value={draft.suggested_reply} maxLength={1000} onChange={e=>setDraft({...draft,suggested_reply:e.target.value})}/><p>{result.metrics.latency_ms} ms | tokens {result.metrics.input_tokens} in / {result.metrics.output_tokens} out</p><button type="button" disabled={busy||!draft.suggested_reply.trim()} onClick={apply}>Apply reviewed suggestion</button></>}</section>
+ }
+ export function ChatPanel(){const [text,setText]=useState(''),[reply,setReply]=useState(''),[busy,setBusy]=useState(false);async function send(){setBusy(true);setReply('');try{await streamChat(text,s=>setReply(p=>p+s))}catch(e){setReply(message(e))}finally{setBusy(false)}}return <section className="panel"><h2>Streaming support chat</h2><label htmlFor="chat">Question</label><textarea id="chat" value={text} maxLength={1000} onChange={e=>setText(e.target.value)}/><button disabled={busy||!text.trim()} onClick={send}>Send</button><p role="status" style={{whiteSpace:'pre-wrap'}}>{reply}</p></section>}

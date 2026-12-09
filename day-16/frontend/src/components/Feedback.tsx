@@ -1,0 +1,1 @@
+export function Feedback({loading,error,retry}:{loading:boolean;error:string;retry:()=>void}){return <>{loading&&<p role="status">Loading…</p>}{error&&<div role="alert" className="error">{error} <button onClick={retry}>Retry</button></div>}</>}

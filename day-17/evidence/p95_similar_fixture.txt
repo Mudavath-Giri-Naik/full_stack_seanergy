@@ -1,0 +1,18 @@
+# POST /knowledge/similar, provider=fixture (lexical, not semantic), warm (server warmed at startup), 60 req, concurrency 10, agent token
+{
+  "url": "http://localhost:8016/knowledge/similar",
+  "requests": 60,
+  "concurrency": 10,
+  "errors": 0,
+  "p95_ms": 559.71,
+  "mean_ms": 310.64
+}
+# same, sequential-ish concurrency 1 via 2nd run is not available in script; repeat run for stability
+{
+  "url": "http://localhost:8016/knowledge/similar",
+  "requests": 60,
+  "concurrency": 10,
+  "errors": 0,
+  "p95_ms": 518.03,
+  "mean_ms": 270.74
+}

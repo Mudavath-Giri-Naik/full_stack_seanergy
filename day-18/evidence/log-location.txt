@@ -1,0 +1,6 @@
+49
+total 24
+drwxr-xr-x 2 appuser appuser 4096 Dec  9 13:21 .
+drwxr-xr-x 1 root    root    4096 Dec  9 13:18 ..
+-rw-r--r-- 1 appuser appuser 9071 Dec  9 13:25 events.jsonl
+-rw-r--r-- 1 appuser appuser  191 Dec  9 13:21 triage.jsonl

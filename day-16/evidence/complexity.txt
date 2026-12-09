@@ -1,0 +1,18 @@
+﻿reference\triage_before.py
+    F 42:0 suggest - C (11)
+    F 25:0 call - B (9)
+    F 23:0 approved - A (2)
+    F 19:0 mask - A (1)
+    F 22:0 provider - A (1)
+    C 8:0 Triage - A (1)
+    C 13:0 EmailExtraction - A (1)
+fs-api\day14\service.py
+    F 25:0 call - B (9)
+    F 52:0 suggest - B (8)
+    F 42:0 validate_suggestion - A (3)
+    F 23:0 approved - A (2)
+    F 49:0 should_retry - A (2)
+    F 19:0 mask - A (1)
+    F 22:0 provider - A (1)
+    C 8:0 Triage - A (1)
+    C 13:0 EmailExtraction - A (1)

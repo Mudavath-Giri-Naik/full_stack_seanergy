@@ -1,0 +1,12 @@
+4:    paths: ['day-18/**', '.github/workflows/day18-ci.yml']
+7:    paths: ['day-18/**', '.github/workflows/day18-ci.yml']
+24:        run: pip install -r day-18/fs-api/requirements.txt
+26:        run: ruff check day-18/fs-api/day17 day-18/fs-api/day18 day-18/fs-api/async_tasks --select E9,F63,F7,F82
+28:        working-directory: day-18/fs-api
+29:        run: python -m pytest -q
+31:        working-directory: day-18/frontend
+32:        run: npm ci || npm install
+34:        working-directory: day-18/frontend
+35:        run: npm run build
+37:        run: docker build -t support-api:ci day-18/fs-api
+39:        run: docker build -t support-web:ci day-18/frontend

@@ -1,0 +1,185 @@
+diff --git a/a/fs-api/day17/search.py b/fs-api/day17/search.py
+index 8becd7c..627ad6d 100644
+--- a/a/fs-api/day17/search.py
++++ b/fs-api/day17/search.py
+@@ -5,6 +5,20 @@ from day10.db import Ticket
+ from day14.service import mask
+ 
+ LOCK=threading.Lock()
++# Masked-document embedding cache keyed by (mode, model, sha256 of masked text). A changed
++# ticket produces a new fingerprint, so stale vectors are never reused. Bounded; training scale only.
++DOC_CACHE={};CACHE_MAX=2000
++def fingerprint(embed,text):return (getattr(embed,'mode',''),getattr(embed,'model',''),hashlib.sha256(text.encode()).hexdigest())
++_CLIENT=None
++def client():
++    """One in-memory Chroma client per process (creating one costs ~20 ms); collections stay per request."""
++    global _CLIENT
++    if _CLIENT is None:
++        import chromadb;_CLIENT=chromadb.EphemeralClient()
++    return _CLIENT
++def warm():
++    """Import Chroma and create the shared client at startup so the first user request is not cold."""
++    client()
+ class Embeddings:
+     def __init__(self):
+         self.mode=os.getenv('EMBEDDING_MODE','disabled')
+@@ -31,18 +45,23 @@ class ChromaIndex:
+         import chromadb
+         # Per-request collection: no stale or cross-user records, no global writes.
+         # Suitable for the small training corpus, not a large production index.
+-        client=chromadb.EphemeralClient()
++        client_=client()
+         import uuid
+         name='tickets-'+uuid.uuid4().hex
+         with LOCK:
+-            c=client.create_collection(name,metadata={'hnsw:space':'cosine'})
++            c=client_.create_collection(name,metadata={'hnsw:space':'cosine'})
+             try:
+                 ids=[str(r.id) for r in rows]
+-                vectors=embed([mask(r.title+' '+r.description) for r in rows]+[mask(query)])
+-                c.add(ids=ids,embeddings=vectors[:-1])
+-                result=c.query(query_embeddings=[vectors[-1]],n_results=min(3,len(ids)),include=['distances'])
++                docs=[mask(r.title+' '+r.description) for r in rows]
++                keys=[fingerprint(embed,d) for d in docs]
++                missing=[i for i,k in enumerate(keys) if k not in DOC_CACHE]
++                fresh=embed([docs[i] for i in missing]+[mask(query)])  # only uncached documents + the query go to the provider
++                if len(DOC_CACHE)+len(missing)>CACHE_MAX:DOC_CACHE.clear()
++                for i,v in zip(missing,fresh):DOC_CACHE[keys[i]]=v
++                c.add(ids=ids,embeddings=[DOC_CACHE[k] for k in keys])
++                result=c.query(query_embeddings=[fresh[-1]],n_results=min(3,len(ids)),include=['distances'])
+                 return [(int(i),round(max(-1,min(1,1-float(dist))),4)) for i,dist in zip(result['ids'][0],result['distances'][0])]
+-            finally: client.delete_collection(name)
++            finally: client_.delete_collection(name)
+ 
+ def search(db,user,query,exclude=None,embed=None,index=None):
+     q=select(Ticket).where(Ticket.status=='resolved')
+diff --git a/a/fs-api/day10/api.py b/fs-api/day10/api.py
+index 176c725..8f615cb 100644
+--- a/a/fs-api/day10/api.py
++++ b/fs-api/day10/api.py
+@@ -13,7 +13,17 @@ from fastapi.security import OAuth2PasswordRequestForm
+ from day12.security import Current, owner, agent, hash_password, verify, issue
+ from day10.db import Task, User, Ticket, Comment, get_db
+ problem_schema={'type':'object','required':['type','title','status','detail','code'],'properties':{'type':{'type':'string'},'title':{'type':'string'},'status':{'type':'integer'},'detail':{'type':'string'},'code':{'type':'string'}}}
+-app=FastAPI(title='Ticket Management API', version='1.2.0', responses={code:{'description':label,'content':{'application/problem+json':{'schema':problem_schema}}} for code,label in [(404,'Not Found'),(409,'Conflict'),(422,'Validation Error')]})
++import os
++from contextlib import asynccontextmanager
++@asynccontextmanager
++async def lifespan(_app):
++    if os.getenv('EMBEDDING_MODE') in ('fixture','openai'):  # warm Chroma so the first similar-ticket request is not cold
++        try:
++            from day17.search import warm
++            warm()
++        except Exception: pass
++    yield
++app=FastAPI(lifespan=lifespan, title='Ticket Management API', version='1.2.0', responses={code:{'description':label,'content':{'application/problem+json':{'schema':problem_schema}}} for code,label in [(404,'Not Found'),(409,'Conflict'),(422,'Validation Error')]})
+ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"], allow_headers=["Content-Type", "Authorization"])
+ DB=Annotated[Session,Depends(get_db)]
+ Title=Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=120)]
+diff --git a/a/fs-api/tests/test_day17.py b/fs-api/tests/test_day17.py
+index 4b9e582..fd6eef3 100644
+--- a/a/fs-api/tests/test_day17.py
++++ b/fs-api/tests/test_day17.py
+@@ -47,3 +47,70 @@ def test_search_endpoint(monkeypatch,tmp_path):
+             assert c.post('/knowledge/similar',headers=h,json={'query':'VPN'}).status_code==503
+     finally:app.dependency_overrides.clear();e.dispose()
+ 
++
++def test_embedding_cache_only_embeds_new_documents(monkeypatch):
++    pytest = __import__('pytest'); pytest.importorskip('chromadb')
++    from types import SimpleNamespace
++    from day17 import search as S
++    monkeypatch.setenv('EMBEDDING_MODE', 'fixture'); S.DOC_CACHE.clear()
++    calls = []
++    class Counting(S.Embeddings):
++        def __call__(self, texts): calls.append(len(texts)); return super().__call__(texts)
++    emb = Counting()
++    rows = [SimpleNamespace(id=1, title='VPN', description='drops'), SimpleNamespace(id=2, title='printer', description='jam')]
++    S.ChromaIndex().rank(rows, 'VPN', emb); S.ChromaIndex().rank(rows, 'printer', emb)
++    assert calls == [3, 1]                      # second request embeds only the new query
++    rows[0].description = 'changed text'        # content change -> new fingerprint -> re-embedded
++    S.ChromaIndex().rank(rows, 'VPN', emb)
++    assert calls == [3, 1, 2]
++
++
++def test_scores_sorted_descending_and_top_three(monkeypatch):
++    from types import SimpleNamespace
++    from day17 import search as S
++    monkeypatch.setenv('EMBEDDING_MODE', 'fixture'); S.DOC_CACHE.clear()
++    rows = [SimpleNamespace(id=i, title=t, description=d) for i, (t, d) in enumerate([('VPN', 'tunnel drops'), ('printer', 'paper jam'), ('VPN client', 'vpn drops often'), ('battery', 'drains'), ('wifi', 'wireless')], 1)]
++    out = S.ChromaIndex().rank(rows, 'vpn drops', S.Embeddings())
++    scores = [s for _, s in out]
++    assert len(out) == 3 and scores == sorted(scores, reverse=True) and all(-1 <= s <= 1 for s in scores)
++
++
++def test_provider_disabled_raises_and_endpoint_503(monkeypatch):
++    from day17.search import Embeddings
++    import pytest
++    monkeypatch.setenv('EMBEDDING_MODE', 'disabled')
++    with pytest.raises(RuntimeError): Embeddings()(['x'])
++    monkeypatch.setenv('EMBEDDING_MODE', 'openai'); monkeypatch.setenv('LLM_APPROVED', '0')
++    with pytest.raises(RuntimeError): Embeddings()(['x'])
++
++
++def test_agent_sees_all_resolved_employee_sees_own_and_missing_record_404(monkeypatch):
++    from fastapi.testclient import TestClient
++    from sqlalchemy.pool import StaticPool
++    from day10.api import app
++    from day10.db import get_db
++    from day12.security import issue
++    from day17 import routes
++    monkeypatch.setenv('JWT_SECRET', 'test-only-secret-at-least-32-characters')
++    e = create_engine('sqlite://', connect_args={'check_same_thread': False}, poolclass=StaticPool); Base.metadata.create_all(e)
++    with Session(e) as db:
++        db.add_all([User(id=1, name='A', email='a@example.test', role='employee', password_hash='x'), User(id=2, name='B', email='b@example.test', role='employee', password_hash='x'), User(id=3, name='G', email='g@example.test', role='agent', password_hash='x')]); db.flush()
++        db.add_all([Ticket(id=1, title='VPN A', description='a', priority='low', status='resolved', user_id=1), Ticket(id=2, title='VPN B', description='b', priority='low', status='resolved', user_id=2), Ticket(id=3, title='VPN open', description='c', priority='low', status='open', user_id=1)]); db.commit()
++        ha = {'Authorization': 'Bearer ' + issue(db.get(User, 1))}; hg = {'Authorization': 'Bearer ' + issue(db.get(User, 3))}
++    def override():
++        with Session(e) as db: yield db
++    class Idx:
++        def rank(self, rows, query, embed): return [(r.id, .9 - .1 * n) for n, r in enumerate(rows)]
++    real = routes.search
++    monkeypatch.setattr(routes, 'search', lambda db, u, q, x=None: real(db, u, q, x, index=Idx()))
++    app.dependency_overrides[get_db] = override
++    try:
++        with TestClient(app) as c:
++            emp = c.post('/knowledge/similar', headers=ha, json={'query': 'VPN'}).json()['items']
++            ag = c.post('/knowledge/similar', headers=hg, json={'query': 'VPN'}).json()['items']
++            assert [i['id'] for i in emp] == [1]                       # own resolved only; open ticket 3 and B's ticket 2 excluded
++            assert sorted(i['id'] for i in ag) == [1, 2]               # agent: all resolved, still no open ticket
++            assert [i['id'] for i in c.post('/knowledge/similar', headers=hg, json={'query': 'VPN', 'exclude_ticket_id': 1}).json()['items']] == [2]
++            assert c.post('/knowledge/similar', headers=ha, json={'query': 'VPN', 'exclude_ticket_id': 999}).status_code == 404
++            assert c.post('/knowledge/similar', headers=ha, json={'query': '   '}).status_code == 422
++    finally: app.dependency_overrides.clear(); e.dispose()
+diff --git a/a/frontend/tests/day17.spec.ts b/frontend/tests/day17.spec.ts
+index 4263ab9..ae9b2f1 100644
+--- a/a/frontend/tests/day17.spec.ts
++++ b/frontend/tests/day17.spec.ts
+@@ -4,3 +4,27 @@ test('similar resolved ticket suggestions',async({page})=>{
+  await page.getByRole('button',{name:'New ticket',exact:true}).click();await page.getByLabel('Title (required)').fill('VPN disconnect');await page.getByLabel('Description (required)').fill('VPN connection drops');await page.getByLabel('Requester (required)').selectOption({label:'Anita Rao'});await page.getByRole('button',{name:'Create ticket',exact:true}).click();
+  await page.getByRole('button',{name:'Find similar tickets'}).click();const panel=page.locator('section').filter({has:page.getByRole('heading',{name:'Similar resolved tickets',exact:true})}).last();await expect(panel.getByText(/Cosine similarity:/)).toHaveCount(3,{timeout:20000});await expect(panel.getByText(/VPN disconnect/)).toBeVisible();
+ });
++
++async function openNewTicket(page:import('@playwright/test').Page,who:'agent'|'employee',title:string){
++ const agent=who==='agent';
++ await page.goto('/');await page.getByLabel('Email',{exact:true}).fill(agent?'agent@example.test':'anita@example.test');await page.getByLabel('Password',{exact:true}).fill(process.env[agent?'AGENT_PASSWORD':'EMPLOYEE_PASSWORD']!);await page.getByRole('button',{name:'Sign in',exact:true}).click();
++ await page.getByRole('button',{name:'New ticket',exact:true}).click();await page.getByLabel('Title (required)').fill(title);await page.getByLabel('Description (required)').fill('VPN connection drops every few minutes');await page.getByLabel('Requester (required)').selectOption({label:'Anita Rao'});await page.getByRole('button',{name:'Create ticket',exact:true}).click();
++ await expect(page.getByRole('heading',{name:title})).toBeVisible();
++ return page.locator('section').filter({has:page.getByRole('heading',{name:'Similar resolved tickets',exact:true})}).last();
++}
++test('employee gets top three own resolved suggestions with similarity scores',async({page})=>{
++ const title='Employee VPN issue '+Date.now();const panel=await openNewTicket(page,'employee',title);
++ await panel.getByRole('button',{name:'Find similar tickets'}).click();
++ await expect(panel.getByText(/Cosine similarity:/)).toHaveCount(3,{timeout:20000});
++ await expect(panel.getByText(title)).toHaveCount(0); // current open ticket is never suggested
++ await expect(panel.getByText(/Cosine similarity: -?[01]\.\d{3}/).first()).toBeVisible();
++});
++test('suggestion panel shows empty state and recoverable error state (mocked API responses)',async({page})=>{
++ const panel=await openNewTicket(page,'agent','Mocked state ticket '+Date.now());
++ await page.route('**/knowledge/similar',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[]})}));
++ await panel.getByRole('button',{name:'Find similar tickets'}).click();await expect(panel.getByText('No resolved tickets found.')).toBeVisible();
++ await page.unroute('**/knowledge/similar');
++ await page.route('**/knowledge/similar',r=>r.fulfill({status:503,contentType:'application/json',body:JSON.stringify({detail:'Knowledge search unavailable; continue manually'})}));
++ await panel.getByRole('button',{name:'Find similar tickets'}).click();await expect(panel.getByRole('alert')).toContainText(/unavailable/i);
++ await expect(panel.getByRole('button',{name:'Find similar tickets'})).toBeEnabled();
++});

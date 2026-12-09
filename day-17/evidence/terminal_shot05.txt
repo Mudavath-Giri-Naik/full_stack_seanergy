@@ -1,0 +1,11 @@
+
+=== scripts\benchmark.py  60 requests, concurrency 10, same machine, same server ===
+endpoint           requests conc errors mean_ms p95_ms
+/benchmark/before      60   10      0  604.11 1123.61
+/benchmark/after       60   10      0  146.37  418.91
+/benchmark/before      60   10      0  600.24 1104.24
+/benchmark/after       60   10      0  138.27  372.62
+/tasks                 60   10      0  143.15  404.89
+/benchmark/before: time.sleep(.05) blocks the event loop; /benchmark/after: await asyncio.sleep(.05) yields.
+Controlled waits - not a claim that DB query optimisation produced the difference.
+/tasks = real authenticated endpoint (token auth + SQLite lookup + list), measured as-is.

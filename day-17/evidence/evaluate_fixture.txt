@@ -1,0 +1,7 @@
+{
+  "expected_title_hits": 9,
+  "queries": 10,
+  "p95_ms": 81.4,
+  "mode": "fixture",
+  "manual_judgment": "Review CSV and fill manual_relevant; title hit is not manual relevance"
+}

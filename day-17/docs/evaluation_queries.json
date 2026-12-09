@@ -1,0 +1,42 @@
+[
+  {
+    "query": "VPN connection drops every few minutes",
+    "expected_title": "VPN disconnect"
+  },
+  {
+    "query": "Laptop loses charge very fast",
+    "expected_title": "Laptop battery"
+  },
+  {
+    "query": "Cannot sign in because password expired",
+    "expected_title": "Password reset"
+  },
+  {
+    "query": "Paper stuck inside printer",
+    "expected_title": "Printer jam"
+  },
+  {
+    "query": "Outlook stopped receiving mail",
+    "expected_title": "Email sync"
+  },
+  {
+    "query": "Cannot connect to wireless Wi-Fi",
+    "expected_title": "Wi-Fi access"
+  },
+  {
+    "query": "Need permission to install application",
+    "expected_title": "Software install"
+  },
+  {
+    "query": "Lost phone cannot authenticate",
+    "expected_title": "MFA device"
+  },
+  {
+    "query": "Storage full on computer",
+    "expected_title": "Disk space"
+  },
+  {
+    "query": "Second screen shows no picture",
+    "expected_title": "Monitor blank"
+  }
+]

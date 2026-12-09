@@ -1,0 +1,30 @@
+$ docker images (this build)
+REPOSITORY            TAG         SIZE
+day-18-api            latest      802MB
+day-18-web            latest      103MB
+
+$ build stages (from evidence/docker-build.txt)
+[api build 2/4] WORKDIR /app
+[api build 3/4] COPY requirements.txt .
+[api build 4/4] RUN uv venv /opt/venv && uv pip install --python /opt/venv/bin/python -r requirements.txt
+[api internal] load .dockerignore
+[api internal] load build context
+[api internal] load build definition from Dockerfile
+[api internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+[api internal] load metadata for ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+[api runtime 2/5] WORKDIR /app
+[api runtime 3/5] COPY --from=build /opt/venv /opt/venv
+[api runtime 4/5] COPY . .
+[api runtime 5/5] RUN useradd --create-home appuser && mkdir -p /app/telemetry && chown -R appuser:appuser /app/telemetry
+[web build 2/6] WORKDIR /app
+[web build 3/6] COPY package*.json ./
+[web build 4/6] RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+[web build 5/6] COPY . .
+[web build 6/6] RUN npm run build
+[web internal] load .dockerignore
+[web internal] load build context
+[web internal] load build definition from Dockerfile
+[web internal] load metadata for docker.io/library/nginx:alpine
+[web internal] load metadata for docker.io/library/node:22-bookworm-slim
+[web stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+[web stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html

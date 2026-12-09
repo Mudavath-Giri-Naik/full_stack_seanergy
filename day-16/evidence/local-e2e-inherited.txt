@@ -1,0 +1,46 @@
+﻿
+Running 4 tests using 1 worker
+
+..\.venv\Scripts\python.exe : (node:18092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being 
+set.
+At line:1 char:532
++ ... _COLOR='0'; ..\.venv\Scripts\python.exe ../scripts/local_env.py npx.c ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18092) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests\auth.spec.ts:13:1 › invalid credentials are rejected; employee sees only own tickets (1.7s)
+  ✓  2 tests\auth.spec.ts:26:1 › agent can see both employee tickets and change status (895ms)
+  ✓  3 tests\sla.spec.ts:2:1 › SLA dashboard, overdue detail and resolving a ticket (897ms)
+  ✘  4 tests\triage.spec.ts:2:1 › agent reviews and overrides a schema-valid suggestion (controlled response) (728ms)
+
+
+  1) tests\triage.spec.ts:2:1 › agent reviews and overrides a schema-valid suggestion (controlled response) 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('Category', { exact: true })
+    Expected: "network"
+    Error: strict mode violation: getByLabel('Category', { exact: true }) resolved to 2 elements:
+        1) <select id="category">…</select> aka locator('#category')
+        2) <select id="ai-cat">…</select> aka locator('#ai-cat')
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Category', { exact: true }) with timeout 5000ms
+      - waiting for getByLabel('Category', { exact: true })
+
+
+      5 |  await page.route('**/ai/triage',r=>r.fulfill({json:{mode:'suggestion',suggestion_id:'a'.repeat(32),suggestion:{category:'network',priority:'high',suggested_reply:'I will investigate the connection.'},message:'Review before applying.',metrics:{latency_ms:20,input_tokens:10,output_tokens:12}}}));
+      6 |  await page.route('**/ai/decision',async r=>{expect(r.request().postDataJSON().action).toBe('edit');await r.fulfill({json:{saved:true}})});
+    > 7 |  await page.getByRole('button',{name:'Suggest category & priority'}).click(); await page.getByLabel('Suggested priority').selectOption('medium'); await page.getByRole('button',{name:'Apply reviewed suggestion'}).click(); await expect(page.getByLabel('Priority',{exact:true})).toHaveValue('medium'); await expect(page.getByLabel('Category',{exact:true})).toHaveValue('network');
+        |                                                                                                                                                                                                                                                                                                                                                                   ^
+      8 | });
+      9 |
+        at E:\full_stack_seanergy\day-16\frontend\tests\triage.spec.ts:7:355
+
+    Error Context: test-results\triage-agent-reviews-and-o-60ed7-estion-controlled-response-\error-context.md
+
+  1 failed
+    tests\triage.spec.ts:2:1 › agent reviews and overrides a schema-valid suggestion (controlled response) 
+  3 passed (5.9s)

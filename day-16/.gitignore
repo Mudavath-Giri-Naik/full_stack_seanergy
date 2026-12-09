@@ -1,0 +1,17 @@
+.local-training.json
+*.db
+*.sqlite*
+.env.local
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+playwright-report/
+test-results/
+.env
+.env.local
+triage-events.jsonl
+.local-training.json
+
+.next/

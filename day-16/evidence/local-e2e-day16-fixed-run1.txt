@@ -1,0 +1,31 @@
+﻿
+> day-16-ticket-ui@1.0.0 test:day16
+> playwright test tests/day16.spec.ts --repeat-each=3 --reporter=list,html
+
+
+Running 9 tests using 1 worker
+
+..\.venv\Scripts\python.exe : (node:18028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being 
+set.
+At line:1 char:457
++ ... i in 1..3){ ..\.venv\Scripts\python.exe ../scripts/local_env.py npm.c ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18028) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests\day16.spec.ts:9:1 › create, update and close a ticket (1.7s)
+  ✓  2 tests\day16.spec.ts:26:1 › employee ownership and sign out (646ms)
+  ✓  3 tests\day16.spec.ts:31:1 › triage manual fallback preserves human review (637ms)
+(node:17008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 tests\day16.spec.ts:9:1 › create, update and close a ticket (1.3s)
+  ✓  5 tests\day16.spec.ts:26:1 › employee ownership and sign out (509ms)
+  ✓  6 tests\day16.spec.ts:31:1 › triage manual fallback preserves human review (727ms)
+(node:10916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 tests\day16.spec.ts:9:1 › create, update and close a ticket (1.4s)
+  ✓  8 tests\day16.spec.ts:26:1 › employee ownership and sign out (545ms)
+  ✓  9 tests\day16.spec.ts:31:1 › triage manual fallback preserves human review (844ms)
+
+  9 passed (12.2s)
